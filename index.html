@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turneffe Atoll Field Guide</title>
+<style>
+  :root {
+    --ocean-deep: #0a2240;
+    --ocean-mid: #0e3d6e;
+    --ocean-light: #1a6b9a;
+    --reef-teal: #1fa8a8;
+    --sand: #f5e9d0;
+    --coral: #e8734a;
+    --text-dark: #1a1a2e;
+    --text-light: #f0f4f8;
+    --card-bg: #ffffff;
+    --border: #d4e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; background: var(--sand); color: var(--text-dark); line-height: 1.7; }
+
+  .cover {
+    background: linear-gradient(160deg, var(--ocean-deep) 0%, var(--ocean-mid) 60%, var(--ocean-light) 100%);
+    color: var(--text-light); text-align: center; padding: 60px 20px 50px;
+  }
+  .cover-badge { display:inline-block; border:2px solid rgba(255,255,255,0.4); border-radius:4px; padding:4px 14px; font-size:.75rem; letter-spacing:3px; text-transform:uppercase; margin-bottom:18px; color:rgba(255,255,255,0.75); }
+  .cover h1 { font-size: clamp(1.8rem,5vw,3.2rem); font-weight:700; text-shadow:0 2px 8px rgba(0,0,0,0.4); margin-bottom:10px; }
+  .cover-subtitle { font-size:1.1rem; opacity:.85; font-style:italic; margin-bottom:6px; }
+  .cover-meta { font-size:.85rem; opacity:.6; letter-spacing:1px; margin-top:12px; }
+  .cover-divider { width:80px; height:2px; background:var(--reef-teal); margin:20px auto; border-radius:2px; }
+
+  .toc { background:var(--ocean-deep); color:var(--text-light); padding:30px 20px; }
+  .toc h2 { font-size:.8rem; letter-spacing:3px; text-transform:uppercase; color:var(--reef-teal); margin-bottom:16px; }
+  .toc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:6px 20px; }
+  .toc-item { font-size:.85rem; opacity:.8; padding:3px 0; border-bottom:1px solid rgba(255,255,255,0.07); }
+  .toc-item span { color:var(--reef-teal); margin-right:6px; font-size:.75rem; }
+
+  .section-header { background:var(--ocean-mid); color:var(--text-light); padding:22px 30px; margin-top:40px; display:flex; align-items:center; gap:14px; page-break-after:avoid; break-after:avoid; }
+  .section-header .icon { font-size:1.8rem; }
+  .section-header h2 { font-size:1.4rem; letter-spacing:1px; font-weight:700; }
+  .section-header .latin { font-size:.8rem; opacity:.65; font-style:italic; font-weight:400; margin-top:2px; }
+
+  .species-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:24px; padding:24px 20px; max-width:1400px; margin:0 auto; }
+
+  .card { background:var(--card-bg); border-radius:10px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.1); border:1px solid var(--border); transition:transform .2s,box-shadow .2s; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 6px 20px rgba(0,0,0,0.15); }
+
+  /* Image panel — shows the photo from reefguide embed or a styled placeholder with link */
+  .card-img-wrap { height:200px; background:var(--ocean-deep); overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center; }
+  .card-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .4s; display:block; }
+  .card:hover .card-img-wrap img { transform:scale(1.05); }
+
+  /* Fallback placeholder shown when img fails */
+  .card-img-wrap .img-placeholder {
+    display:none; flex-direction:column; align-items:center; justify-content:center;
+    width:100%; height:100%; background:linear-gradient(135deg,#0a2240,#1a6b9a);
+    color:rgba(255,255,255,0.85); text-align:center; padding:16px; gap:8px;
+  }
+  .card-img-wrap img.broken + .img-placeholder { display:flex; }
+  .img-placeholder .emoji { font-size:2.2rem; }
+  .img-placeholder .ph-name { font-size:.75rem; font-weight:700; letter-spacing:1px; }
+  .img-placeholder .ph-link { font-size:.7rem; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); border-radius:4px; padding:4px 10px; color:white; text-decoration:none; margin-top:4px; }
+  .img-placeholder .ph-link:hover { background:rgba(255,255,255,0.25); }
+  .img-credit { position:absolute; bottom:6px; right:8px; font-size:.62rem; color:rgba(255,255,255,0.75); background:rgba(0,0,0,0.55); padding:2px 6px; border-radius:3px; pointer-events:none; }
+
+  .rarity-badge { position:absolute; top:10px; left:10px; font-size:.63rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:3px 10px; border-radius:20px; color:white; }
+  .rarity-common { background:#2e7d32; }
+  .rarity-uncommon { background:#f57c00; }
+  .rarity-rare { background:#c62828; }
+  .rarity-endemic { background:#6a1b9a; }
+
+  .card-body { padding:16px; }
+  .card-title { font-size:1.05rem; font-weight:700; color:var(--ocean-deep); margin-bottom:2px; }
+  .card-latin { font-size:.78rem; font-style:italic; color:var(--ocean-light); margin-bottom:10px; }
+  .card-text { font-size:.83rem; color:#333; line-height:1.65; margin-bottom:8px; }
+  .card-text + .card-text { border-top:1px solid #eee; padding-top:8px; }
+  .card-link { display:inline-block; margin-top:8px; font-size:.75rem; color:var(--ocean-light); text-decoration:none; border-bottom:1px dotted var(--ocean-light); }
+  .card-link:hover { color:var(--reef-teal); }
+  .note-badge { font-size:.7rem; background:#fff3e0; color:#e65100; border:1px solid #ffe0b2; border-radius:4px; padding:2px 7px; display:inline-block; margin-bottom:6px; }
+
+  .intro-block { background:white; padding:30px; margin:20px auto; max-width:900px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.07); font-size:.9rem; line-height:1.8; border-left:4px solid var(--reef-teal); }
+  .intro-block h3 { color:var(--ocean-mid); margin-bottom:10px; font-size:1rem; }
+
+  .appendix-wrap { background:var(--ocean-deep); color:var(--text-light); padding:40px 20px; margin-top:40px; }
+  .appendix-header { text-align:center; margin-bottom:30px; }
+  .appendix-header h2 { font-size:1.5rem; letter-spacing:1px; margin-bottom:6px; }
+  .appendix-header p { font-size:.85rem; opacity:.65; font-style:italic; }
+  .appendix-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; max-width:1000px; margin:0 auto; }
+  .appendix-item { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:12px 16px; }
+  .appendix-item strong { display:block; color:var(--reef-teal); font-size:.85rem; margin-bottom:4px; }
+  .appendix-item small { font-size:.75rem; opacity:.6; font-style:italic; }
+
+  .stars-section { background:#050d1a; color:var(--text-light); padding:40px 20px; text-align:center; }
+  .stars-section h2 { font-size:1.4rem; margin-bottom:8px; letter-spacing:1px; }
+  .stars-section p { font-size:.85rem; opacity:.7; max-width:600px; margin:0 auto 20px; }
+  .star-links { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:20px; }
+  .star-link-btn { display:inline-block; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.25); color:var(--text-light); text-decoration:none; padding:10px 20px; border-radius:6px; font-size:.85rem; transition:background .2s; }
+  .star-link-btn:hover { background:rgba(255,255,255,0.2); }
+  .star-summary { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:20px; max-width:700px; margin:20px auto 0; text-align:left; font-size:.85rem; line-height:1.75; }
+  .star-summary h3 { color:var(--reef-teal); font-size:.9rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; }
+
+  footer { background:var(--ocean-deep); color:rgba(255,255,255,0.4); text-align:center; padding:20px; font-size:.75rem; }
+
+  @media(max-width:600px) {
+    .species-grid { grid-template-columns:1fr; padding:12px; }
+    .section-header { padding:16px 14px; }
+  }
+
+  /* ===== PRINT / PDF STYLES ===== */
+  @media print {
+    * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+    body { background:white; font-size:9pt; line-height:1.5; }
+    @page { size:letter portrait; margin:.6in .55in .6in .55in; }
+    @page :first { margin-top:.3in; }
+    .toc { display:none; }
+    .cover { padding:28px 20px 24px; page-break-after:always; break-after:page; }
+    .cover h1 { font-size:22pt; }
+    .cover-subtitle { font-size:10pt; }
+    .cover-meta { font-size:8pt; }
+    .intro-block { margin:0 0 12pt 0; padding:12pt; font-size:8.5pt; box-shadow:none; border:1px solid #ccc; page-break-after:avoid; break-after:avoid; }
+    .section-header { margin-top:18pt; padding:10px 14px; page-break-after:avoid; break-after:avoid; page-break-inside:avoid; break-inside:avoid; }
+    .section-header h2 { font-size:12pt; }
+    .section-header .latin { font-size:7.5pt; }
+    .species-grid { display:grid; grid-template-columns:1fr 1fr; gap:10pt; padding:8pt 0; max-width:100%; }
+    .card { border:1px solid #bbb; border-radius:5pt; box-shadow:none; page-break-inside:avoid; break-inside:avoid; overflow:hidden; }
+    .card-img-wrap { height:110pt; }
+    .card-img-wrap img { width:100%; height:100%; object-fit:cover; }
+    .img-credit { display:none; }
+    .card-body { padding:8pt; }
+    .card-title { font-size:9.5pt; font-weight:700; }
+    .card-latin { font-size:7.5pt; margin-bottom:5pt; }
+    .card-text { font-size:7.5pt; line-height:1.45; margin-bottom:5pt; }
+    .note-badge { font-size:6.5pt; padding:1pt 5pt; }
+    .rarity-badge { font-size:6pt; padding:2pt 7pt; }
+    .card-link { display:none; }
+    .appendix-wrap { page-break-before:always; break-before:page; padding:20pt 16pt; }
+    .appendix-header h2 { font-size:13pt; }
+    .appendix-header p { font-size:8pt; }
+    .appendix-grid { grid-template-columns:repeat(3,1fr); gap:7pt; }
+    .appendix-item { padding:6pt 8pt; border-radius:4pt; page-break-inside:avoid; break-inside:avoid; }
+    .appendix-item strong { font-size:7.5pt; }
+    .appendix-item small { font-size:6.5pt; }
+    .stars-section { page-break-before:always; break-before:page; padding:20pt 16pt; }
+    .stars-section h2 { font-size:13pt; }
+    .stars-section p { font-size:8pt; }
+    .star-summary { margin:12pt auto 0; padding:12pt; font-size:8pt; }
+    .star-summary h3 { font-size:8.5pt; margin-bottom:6pt; }
+    .star-link-btn { display:block; color:#aad4ee; font-size:7pt; margin:4pt 0; text-decoration:underline; background:none; border:none; padding:0; }
+    .star-link-btn::after { content:" (" attr(href) ")"; font-size:6pt; opacity:.7; word-break:break-all; }
+    .star-links { flex-direction:column; align-items:flex-start; gap:3pt; }
+    footer { margin-top:12pt; padding:10pt; font-size:7pt; page-break-before:avoid; break-before:avoid; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+// Mark broken images so CSS fallback shows
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.card-img-wrap img').forEach(img => {
+    img.addEventListener('error', () => {
+      img.classList.add('broken');
+      const ph = img.nextElementSibling;
+      if(ph && ph.classList.contains('img-placeholder')) ph.style.display = 'flex';
+    });
+  });
+});
+</script>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-badge">Personal Field Guide</div>
+  <h1>Turneffe Atoll<br>Marine Life Guide</h1>
+  <div class="cover-divider"></div>
+  <p class="cover-subtitle">Blackbird Caye Resort · Turneffe Atoll Marine Reserve · Belize</p>
+  <p class="cover-subtitle">Dive Log · March 2026</p>
+  <p>Compiled from personal observation · Organized by taxonomic group<br>For personal use only · Not for resale or redistribution · March 2026</p>
+</div>
+
+
+<div class="intro-block">
+  <h3>📍 About This Guide</h3>
+  <p>Turneffe Atoll — the largest coral atoll in the Western Hemisphere — is located approximately 32 km east of Belize City. Designated a Marine Protected Area in 2012. This guide documents species observed during a March 2025 dive trip from Blackbird Caye Resort. Images link to <strong>Florent's Reef Guide (reefguide.org)</strong> — the definitive Caribbean species photo database, stable since 2000.</p>
+  <p style="margin-top:10px;"><strong>~75 taxa documented</strong> &nbsp;|&nbsp; Depth range: 10–130 ft &nbsp;|&nbsp; Water temp: ~28°C &nbsp;|&nbsp; Visibility: 75–100 ft typical</p>
+  <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
+    <a href="https://visitturneffe.org/" target="_blank" style="display:inline-flex;align-items:center;gap:7px;background:var(--ocean-mid);color:white;text-decoration:none;padding:8px 16px;border-radius:6px;font-size:.82rem;border:1px solid var(--reef-teal);">🐠 Turneffe Atoll Sustainability Association</a>
+    <a href="https://www.blackbirdresort.com/" target="_blank" style="display:inline-flex;align-items:center;gap:7px;background:var(--ocean-mid);color:white;text-decoration:none;padding:8px 16px;border-radius:6px;font-size:.82rem;border:1px solid var(--reef-teal);">🏝️ Blackbird Caye Resort</a>
+    <a href="https://drive.google.com/drive/folders/1zjglU5mcRQ1dF7HPVyB71mMRTmtRx2_y?usp=sharing" target="_blank" style="display:inline-flex;align-items:center;gap:7px;background:var(--ocean-mid);color:white;text-decoration:none;padding:8px 16px;border-radius:6px;font-size:.82rem;border:1px solid var(--reef-teal);">📁 Brian's Google Drive</a>
+    <a href="https://scubacentertravel.squarespace.com/share-photos" target="_blank" style="display:inline-flex;align-items:center;gap:7px;background:var(--ocean-mid);color:white;text-decoration:none;padding:8px 16px;border-radius:6px;font-size:.82rem;border:1px solid var(--reef-teal);">📸 Scuba Center Photos</a>
+    <a href="https://drive.google.com/drive/folders/1fqns15zJOjwLkD6gxULeK4-6m5A-iPeX?usp=drive_link" target="_blank" style="display:inline-flex;align-items:center;gap:7px;background:var(--ocean-mid);color:white;text-decoration:none;padding:8px 16px;border-radius:6px;font-size:.82rem;border:1px solid var(--reef-teal);">📁 Tom's Google Drive</a>
+  </div>
+</div>
+</div>
+
+<!--REMOVED TOC--><div style="display:none"><h2>Contents by Taxonomic Group</h2>
+  <div class="toc-grid">
+    <div class="toc-item"><span>I.</span> Sharks</div>
+    <div class="toc-item"><span>II.</span> Rays</div>
+    <div class="toc-item"><span>III.</span> Angelfish</div>
+    <div class="toc-item"><span>IV.</span> Groupers</div>
+    <div class="toc-item"><span>V.</span> Snappers</div>
+    <div class="toc-item"><span>VI.</span> Grunts</div>
+    <div class="toc-item"><span>VII.</span> Parrotfish</div>
+    <div class="toc-item"><span>VIII.</span> Butterflyfish</div>
+    <div class="toc-item"><span>IX.</span> Moray Eels</div>
+    <div class="toc-item"><span>X.</span> Squirrelfish</div>
+    <div class="toc-item"><span>XI.</span> Scorpionfish &amp; Lionfish</div>
+    <div class="toc-item"><span>XII.</span> Toadfish</div>
+    <div class="toc-item"><span>XIII.</span> Barracuda · Trumpetfish · Bonefish</div>
+    <div class="toc-item"><span>XIV.</span> Surgeonfish &amp; Tang</div>
+    <div class="toc-item"><span>XV.</span> Basslets</div>
+    <div class="toc-item"><span>XV-B.</span> Gobies (Cleaning Goby)</div>
+    <div class="toc-item"><span>XVI.</span> Damselfish &amp; Sergeant Major</div>
+    <div class="toc-item"><span>XVII.</span> Triggerfish</div>
+    <div class="toc-item"><span>XVIII.</span> Boxfish · Trunkfish · Cowfish</div>
+    <div class="toc-item"><span>XIX.</span> Jawfish</div>
+    <div class="toc-item"><span>XX.</span> Sand Diver</div>
+    <div class="toc-item"><span>XXI.</span> Spotted Drum</div>
+    <div class="toc-item"><span>XXII.</span> Bermuda Chub</div>
+    <div class="toc-item"><span>XXIII.</span> Dolphin</div>
+    <div class="toc-item"><span>XXIV.</span> Sea Turtles</div>
+    <div class="toc-item"><span>XXV+.</span> Invertebrates &amp; Worms</div>
+    <div class="toc-item"><span>App.A</span> Night Dive Species</div>
+    <div class="toc-item"><span>App.B</span> Night Sky – March 12</div>
+  </div>
+</div>
+
+<!-- Helper macro — each card uses a real reefguide.org species page link and their confirmed thumbnail pattern -->
+
+<!-- TABLE OF CONTENTS -->
+<div style="background:var(--ocean-deep);color:var(--text-light);padding:30px 20px;">
+  <h2 style="font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--reef-teal);margin-bottom:16px;">Contents by Taxonomic Group</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 20px;">
+    <div class="toc-item"><span>I.</span> <a href="#sharks" style="color:inherit;text-decoration:none;">Sharks</a></div>
+    <div class="toc-item"><span>II.</span> <a href="#rays" style="color:inherit;text-decoration:none;">Rays</a></div>
+    <div class="toc-item"><span>III.</span> <a href="#angels" style="color:inherit;text-decoration:none;">Angelfish</a></div>
+    <div class="toc-item"><span>IV.</span> <a href="#groupers" style="color:inherit;text-decoration:none;">Groupers</a></div>
+    <div class="toc-item"><span>V.</span> <a href="#snappers" style="color:inherit;text-decoration:none;">Snappers</a></div>
+    <div class="toc-item"><span>VI.</span> <a href="#grunts" style="color:inherit;text-decoration:none;">Grunts &amp; Porkfish</a></div>
+    <div class="toc-item"><span>VII.</span> <a href="#parrotfish" style="color:inherit;text-decoration:none;">Parrotfish</a></div>
+    <div class="toc-item"><span>VIII.</span> <a href="#butterfly" style="color:inherit;text-decoration:none;">Butterflyfish</a></div>
+    <div class="toc-item"><span>IX.</span> <a href="#eels" style="color:inherit;text-decoration:none;">Moray Eels</a></div>
+    <div class="toc-item"><span>X.</span> <a href="#squirrel" style="color:inherit;text-decoration:none;">Squirrelfish</a></div>
+    <div class="toc-item"><span>XI.</span> <a href="#scorpion" style="color:inherit;text-decoration:none;">Scorpionfish &amp; Lionfish</a></div>
+    <div class="toc-item"><span>XII.</span> <a href="#toadfish" style="color:inherit;text-decoration:none;">Toadfish</a></div>
+    <div class="toc-item"><span>XIII.</span> <a href="#other-fish" style="color:inherit;text-decoration:none;">Barracuda · Trumpetfish · Bonefish</a></div>
+    <div class="toc-item"><span>XIV.</span> <a href="#tang" style="color:inherit;text-decoration:none;">Surgeonfish &amp; Tang</a></div>
+    <div class="toc-item"><span>XV.</span> <a href="#basslets" style="color:inherit;text-decoration:none;">Basslets</a></div>
+    <div class="toc-item"><span>XV-B.</span> <a href="#gobies" style="color:inherit;text-decoration:none;">Gobies (Cleaning Goby)</a></div>
+    <div class="toc-item"><span>XVI.</span> <a href="#damsels" style="color:inherit;text-decoration:none;">Damselfish &amp; Sergeant Major</a></div>
+    <div class="toc-item"><span>XVII.</span> <a href="#trigger" style="color:inherit;text-decoration:none;">Triggerfish</a></div>
+    <div class="toc-item"><span>XVIII.</span> <a href="#boxfish" style="color:inherit;text-decoration:none;">Boxfish · Trunkfish · Cowfish</a></div>
+    <div class="toc-item"><span>XIX.</span> <a href="#jawfish" style="color:inherit;text-decoration:none;">Jawfish</a></div>
+    <div class="toc-item"><span>XX.</span> <a href="#sanddiver" style="color:inherit;text-decoration:none;">Sand Diver</a></div>
+    <div class="toc-item"><span>XXI.</span> <a href="#drum" style="color:inherit;text-decoration:none;">Spotted Drum</a></div>
+    <div class="toc-item"><span>XXII.</span> <a href="#chub" style="color:inherit;text-decoration:none;">Bermuda Chub</a></div>
+    <div class="toc-item"><span>XXIII.</span> <a href="#dolphin" style="color:inherit;text-decoration:none;">Dolphin</a></div>
+    <div class="toc-item"><span>XXIV.</span> <a href="#turtles" style="color:inherit;text-decoration:none;">Sea Turtles</a></div>
+    <div class="toc-item"><span>XXV+.</span> <a href="#inverts" style="color:inherit;text-decoration:none;">Invertebrates &amp; Worms</a></div>
+  </div>
+  <h2 style="font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--reef-teal);margin-top:20px;margin-bottom:12px;">Appendices</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 20px;">
+    <div class="toc-item"><span>App.A</span> <a href="#nightdive" style="color:inherit;text-decoration:none;">Night Dive Species</a></div>
+    <div class="toc-item"><span>App.B</span> <a href="#nightsky" style="color:inherit;text-decoration:none;">Night Sky – March 10</a></div>
+    <div class="toc-item"><span>App.C</span> <a href="#divelocations" style="color:inherit;text-decoration:none;">Dive Locations &amp; Schedule</a></div>
+  </div>
+</div>
+
+<!-- ===== I. SHARKS ===== -->
+<div class="section-header"><div class="icon">🦈</div><div><h2>I. Sharks</h2><div class="latin">Class Chondrichthyes · Superorder Selachimorpha</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/nurseshark21.jpg" alt="Nurse Shark" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦈</div><div class="ph-name">Nurse Shark</div><a class="ph-link" href="https://reefguide.org/carib/nurseshark.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Nurse Shark</div>
+    <div class="card-latin">Ginglymostoma cirratum · Family Ginglymostomatidae</div>
+    <p class="card-text">A large, brown to tan shark to 4.3 m with a blunt head bearing two distinctive nasal barbels flanking the subterminal mouth, two rounded dorsal fins set far back, and rough denticulate skin. Routinely found tucked under ledges or resting on sand at 3–25 m. Strongly site-faithful — the same individual may be found in the same crevice on repeated dives at sites like The Zoo and Turtle Ridge near Blackbird Caye.</p>
+    <p class="card-text">Nocturnal ambush predator feeding on lobsters, stingrays, octopus, and small reef fish using powerful suction. Docile by day; essentially harmless unless harassed. IUCN: Vulnerable globally.</p>
+    <a class="card-link" href="https://reefguide.org/carib/nurseshark.html" target="_blank">🔗 Florent's Guide — Nurse Shark</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/reefshark1.jpg" alt="Caribbean Reef Shark" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦈</div><div class="ph-name">Caribbean Reef Shark</div><a class="ph-link" href="https://reefguide.org/carib/reefshark.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Caribbean Reef Shark</div>
+    <div class="card-latin">Carcharhinus perezi · Family Carcharhinidae</div>
+    <p class="card-text">The most commonly encountered requiem shark at Turneffe — a robust grey-brown shark to 3 m with a rounded snout and inter-dorsal ridge. Patrols wall edges and deeper cut zones; most reliably seen on drift dives at The Elbow and Blackbird's Cut at 15–25 m.</p>
+    <p class="card-text">Apex predator of groupers, snappers, rays, and cephalopods. May display a characteristic threat posture (arched back, pectoral fins dropped) if crowded. IUCN: Near Threatened.</p>
+    <a class="card-link" href="https://reefguide.org/carib/reefshark.html" target="_blank">🔗 Florent's Guide — Caribbean Reef Shark</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/blacktipshark1.jpg" alt="Blacktip Shark" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦈</div><div class="ph-name">Blacktip Shark</div><a class="ph-link" href="https://en.wikipedia.org/wiki/Blacktip_shark" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Blacktip Shark</div>
+    <div class="card-latin">Carcharhinus limbatus · Family Carcharhinidae</div>
+    <p class="card-text">Streamlined requiem shark to 2.5 m with conspicuous black-tipped fins (pectoral, dorsal, pelvic, caudal) and a long pointed snout. At Turneffe most frequently seen cruising the deeper reef terraces and eastern wall margins, particularly near fish spawning aggregation sites.</p>
+    <p class="card-text">Fast, active hunter targeting schooling fish and squid. Known for spectacular surface breaching while pursuing prey. IUCN: Near Threatened.</p>
+    <a class="card-link" href="https://en.wikipedia.org/wiki/Blacktip_shark" target="_blank">🔗 Wikipedia — Blacktip Shark</a>
+  </div>
+</div>
+
+</div><!-- /sharks -->
+
+<!-- ===== II. RAYS ===== -->
+<div class="section-header"><div class="icon">🐟</div><div><h2>II. Rays</h2><div class="latin">Superorder Batoidea · Families Myliobatidae &amp; Dasyatidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/eagleray1.jpg" alt="Spotted Eagle Ray" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐟</div><div class="ph-name">Spotted Eagle Ray</div><a class="ph-link" href="https://reefguide.org/carib/eagleray.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Spotted Eagle Ray</div>
+    <div class="card-latin">Aetobatus narinari · Family Myliobatidae</div>
+    <p class="card-text">Disc width to 3 m; flat duck-billed snout; dorsal surface with white spots and rings unique to each individual. Whip-like tail bears 2–6 venomous barbed spines. Frequently glides over seagrass beds and shallow flats in March at Turneffe. Stingray's Motel dive site near Blackbird Caye is named for their reliable presence.</p>
+    <p class="card-text">Hunts buried mollusks and crustaceans with plate-like crushing teeth. Famous for breaching completely out of the water. IUCN: Vulnerable.</p>
+    <a class="card-link" href="https://reefguide.org/carib/eagleray.html" target="_blank">🔗 Florent's Guide — Spotted Eagle Ray</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/southernray1.jpg" alt="Southern Stingray" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐟</div><div class="ph-name">Southern Stingray</div><a class="ph-link" href="https://reefguide.org/carib/southernray.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Southern Stingray / Whiptail Ray</div>
+    <div class="card-latin">Hypanus americanus · Family Dasyatidae</div>
+    <p class="card-text">Rhomboid ray to 1.5 m disc width, dark grey above, white below, with a long whip-like tail bearing a midpoint barbed spine. Commonly found half-buried in sand with only eyes and spiracles visible at sandy-bottom sites throughout Turneffe. Almost always attended by bar jacks and wrasses stealing dislodged prey.</p>
+    <p class="card-text">Forages by flapping wings to excavate buried worms, crustaceans, and bivalves. Spine is purely defensive. Common throughout.</p>
+    <a class="card-link" href="https://reefguide.org/carib/southernray.html" target="_blank">🔗 Florent's Guide — Southern Stingray</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== III. ANGELFISH ===== -->
+<div class="section-header"><div class="icon">🐠</div><div><h2>III. Angelfish</h2><div class="latin">Family Pomacanthidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/queenangel1.jpg" alt="Queen Angelfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐠</div><div class="ph-name">Queen Angelfish</div><a class="ph-link" href="https://reefguide.org/carib/queenangel.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Queen Angelfish</div>
+    <div class="card-latin">Holacanthus ciliaris · Family Pomacanthidae</div>
+    <p class="card-text">Perhaps the most visually spectacular Caribbean reef fish. Adults display electric blue, yellow, and green iridescent body with a distinctive dark blue crown marking encircled by bright blue, and trailing brilliant yellow fins. To 45 cm. Found throughout Turneffe's coral gardens typically in pairs at 3–25 m. Appeared twice on your species list.</p>
+    <p class="card-text">Feeds primarily on sponges; strongly site-attached mated pairs defend territories. Juveniles serve as cleaner fish at cleaning stations. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/queenangel.html" target="_blank">🔗 Florent's Guide — Queen Angelfish</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/blueangel1.jpg" alt="Blue Angelfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐠</div><div class="ph-name">Blue Angelfish</div><a class="ph-link" href="https://reefguide.org/carib/blueangel.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Blue Angelfish</div>
+    <div class="card-latin">Holacanthus bermudensis · Family Pomacanthidae</div>
+    <p class="card-text">Closely related to and hybridizes with the queen angelfish. Distinguished by the absence of the dark blue crown, a more uniformly yellowish-tan body, and a straight-edged (not curved) yellow tail. To 45 cm. Less commonly seen than queen angel at Turneffe; your sighting is noteworthy. Found on reef and rocky substrate at 2–30 m.</p>
+    <p class="card-text">Diet and behavior mirror H. ciliaris — sponge-feeding, territorial pairs. Hybrid "townsend angelfish" combining features of both species are not uncommon in the Caribbean. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/blueangel.html" target="_blank">🔗 Florent's Guide — Blue Angelfish</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/grayangel1.jpg" alt="Gray Angelfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐠</div><div class="ph-name">Gray Angelfish</div><a class="ph-link" href="https://reefguide.org/carib/grayangel.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Gray Angelfish</div>
+    <div class="card-latin">Pomacanthus arcuatus · Family Pomacanthidae</div>
+    <p class="card-text">Large stately angelfish to 60 cm, uniformly grey-brown with pale yellowish scale centers and a straight to slightly rounded tail edge. Found in pairs slowly gliding through reef corridors with little fear of divers at 3–30 m. Common at Turneffe's walls and coral gardens.</p>
+    <p class="card-text">Dietary generalist consuming sponges, tunicates, corals, and algae. Monogamous with long-term pair bonds over home ranges up to 1,000 m². Bold approach to divers makes for excellent photography. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/grayangel.html" target="_blank">🔗 Florent's Guide — Gray Angelfish</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== IV. GROUPERS ===== -->
+<div class="section-header"><div class="icon">🐡</div><div><h2>IV. Groupers</h2><div class="latin">Subfamily Epinephelinae · Family Serranidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/nassau1.jpg" alt="Nassau Grouper" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐡</div><div class="ph-name">Nassau Grouper</div><a class="ph-link" href="https://reefguide.org/carib/nassau.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon (protected)</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Nassau Grouper</div>
+    <div class="card-latin">Epinephelus striatus · Family Serranidae</div>
+    <p class="card-text">Iconic Caribbean reef fish to 1.2 m; five dark brown irregular vertical bars on a tan body, a "tuning fork" mark on the top of the head, and a black spot at the tail base. Color changes dramatically with mood. Listed twice on your log. Inhabits reef at 1–30 m. Forms spawning aggregations at Turneffe's eastern wall during full moons — thousands gather to reproduce.</p>
+    <p class="card-text">Protogynous hermaphrodite; voracious suction feeder on fish, squid, shrimp. IUCN: Endangered. Protected at Turneffe Atoll Marine Reserve.</p>
+    <a class="card-link" href="https://reefguide.org/carib/nassau.html" target="_blank">🔗 Florent's Guide — Nassau Grouper</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/blackgrouper1.jpg" alt="Black Grouper" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐡</div><div class="ph-name">Black Grouper</div><a class="ph-link" href="https://reefguide.org/carib/blackgrouper.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Black Grouper</div>
+    <div class="card-latin">Mycteroperca bonaci · Family Serranidae</div>
+    <p class="card-text">Large, powerful grouper to 1.4 m; adults olivaceous to dark brown with rectangular black blotches and dark fin margins with bright blue-black edges. Found at deeper wall zones (15–40 m); Lindsey's Back Porch near Blackbird is specifically noted for large black groupers. Strongly site-attached.</p>
+    <p class="card-text">Protogynous hermaphrodite; ambush predator targeting grunts, snappers, and parrotfish from concealed positions. Forms spawning aggregations at deep-water sites. IUCN: Near Threatened.</p>
+    <a class="card-link" href="https://reefguide.org/carib/blackgrouper.html" target="_blank">🔗 Florent's Guide — Black Grouper</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== V. SNAPPERS ===== -->
+<div class="section-header"><div class="icon">🐠</div><div><h2>V. Snappers</h2><div class="latin">Family Lutjanidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/schoolmaster1.jpg" alt="Schoolmaster Snapper" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐠</div><div class="ph-name">Schoolmaster Snapper</div><a class="ph-link" href="https://reefguide.org/carib/schoolmaster.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Schoolmaster Snapper</div>
+    <div class="card-latin">Lutjanus apodus · Family Lutjanidae</div>
+    <p class="card-text">Medium snapper to 67 cm with silvery-olive body bearing 8–9 pale vertical bars, yellow-orange fins, and a blue line below the eye. Forms dense daytime schools of hundreds hovering over coral heads and reef walls. One of the most visually dramatic schooling species at Turneffe; abundant at The Aquarium and The Elbow.</p>
+    <p class="card-text">Nocturnal hunter dispersing at night to forage individually on small fish, crabs, shrimp, and worms. A key biomass species at Turneffe serving as both predator and prey.</p>
+    <a class="card-link" href="https://reefguide.org/carib/schoolmaster.html" target="_blank">🔗 Florent's Guide — Schoolmaster Snapper</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== VI. GRUNTS ===== -->
+<div class="section-header"><div class="icon">🐠</div><div><h2>VI. Grunts &amp; Porkfish</h2><div class="latin">Family Haemulidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/frenchgrunt1.jpg" alt="French Grunt" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐠</div><div class="ph-name">French Grunt</div><a class="ph-link" href="https://reefguide.org/carib/frenchgrunt.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">French Grunt (inferred)</div>
+    <div class="card-latin">Haemulon flavolineatum · Family Haemulidae</div>
+    <div class="note-badge">⚠ Entry listed as "Grunt" — most likely French Grunt at Turneffe</div>
+    <p class="card-text">Pale body with horizontal yellow stripes; bright red-orange mouth interior visible when the fish "grunts" by grinding pharyngeal teeth. Forms dense mid-water schools of hundreds over coral heads. Nocturnal hunters dispersing to forage on sand and rubble for worms, crustaceans, and mollusks. Dominant schooling grunt at Turneffe.</p>
+    <p class="card-text">Daytime schools are a passive anti-predation behavior. Key prey for the large piscivores of Turneffe. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/frenchgrunt.html" target="_blank">🔗 Florent's Guide — French Grunt</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/bluestripedgrunt1.jpg" alt="Bluestriped Grunt" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐠</div><div class="ph-name">Bluestriped Grunt</div><a class="ph-link" href="https://reefguide.org/carib/bluestripedgrunt.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Bluestriped Grunt</div>
+    <div class="card-latin">Haemulon sciurus · Family Haemulidae</div>
+    <p class="card-text">Yellow to yellowish-olive body with brilliant electric-blue horizontal stripes from head to tail; dark grey-black tail and rear fins. Larger and more boldly colored than the French grunt (to 46 cm). Noted separately on your list — a clear visual differentiation. Found in mixed schools with French grunts throughout Turneffe's reef at 3–25 m.</p>
+    <p class="card-text">Shares schooling daytime behavior and nocturnal foraging ecology of all Haemulon. Key prey species for large piscivores. Common throughout Turneffe. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/bluestripedgrunt.html" target="_blank">🔗 Florent's Guide — Bluestriped Grunt</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/porkfish1.jpg" alt="Porkfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐠</div><div class="ph-name">Porkfish</div><a class="ph-link" href="https://reefguide.org/carib/porkfish.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Porkfish</div>
+    <div class="card-latin">Anisotremus virginicus · Family Haemulidae</div>
+    <p class="card-text">Unmistakable: two thick black vertical bars on the head, with the rest of the body bearing horizontal yellow and silver-blue stripes. To 40 cm. Found in small groups near caves and ledges at 3–20 m. The bright reddish-orange mouth interior is striking. Unique among Caribbean grunts — juveniles function as cleaner fish at cleaning stations.</p>
+    <p class="card-text">Adults feed nocturnally on sea urchins, brittle stars, worms, and crustaceans using thick lips and strong teeth. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/porkfish.html" target="_blank">🔗 Florent's Guide — Porkfish</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== VII. PARROTFISH ===== -->
+<div class="section-header"><div class="icon">🦜</div><div><h2>VII. Parrotfish</h2><div class="latin">Family Scaridae (now Labridae)</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/midnightparrot1.jpg" alt="Midnight Parrotfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦜</div><div class="ph-name">Midnight Parrotfish</div><a class="ph-link" href="https://reefguide.org/carib/midnightparrot.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon (large)</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Midnight Parrotfish</div>
+    <div class="card-latin">Scarus coelestinus · Family Scaridae</div>
+    <p class="card-text">Largest parrotfish in the Caribbean to 76 cm. Deep indigo-blue to nearly black with bright blue-green facial markings and a vivid blue fused beak. A TASA-designated keystone reef species at Turneffe. Found on outer reef walls at 5–25 m, typically solitary. One of three large parrotfish species highlighted at Lindsey's Back Porch dive site near Blackbird Caye.</p>
+    <p class="card-text">Primary bioerodor of the reef — audible crunching as it bites off coral substrate and excretes fine white sand. Prevents algal overgrowth. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/midnightparrot.html" target="_blank">🔗 Florent's Guide — Midnight Parrotfish</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/stoplightparrotfish1.jpg" alt="Stoplight Parrotfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦜</div><div class="ph-name">Stoplight Parrotfish</div><a class="ph-link" href="https://reefguide.org/carib/stoplightparrotfish.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Stoplight Parrotfish</div>
+    <div class="card-latin">Sparisoma viride · Family Scaridae</div>
+    <p class="card-text">Strong sexual dichromatism. Initial phase (IP) fish are dark brown mottled with white and a red tail base. Terminal phase (TP) males are vivid green with a yellow-orange "stoplight" blotch at the pectoral base and a yellow crescent on the tail. To 55 cm. Common throughout Turneffe's reef at 2–30 m. Most intensively studied Caribbean parrotfish.</p>
+    <p class="card-text">Prolific bioerodor; envelops itself in a mucous cocoon when sleeping. TP males maintain harems. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/stoplightparrotfish.html" target="_blank">🔗 Florent's Guide — Stoplight Parrotfish</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/blueparrot1.jpg" alt="Blue Parrotfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦜</div><div class="ph-name">Blue Parrotfish</div><a class="ph-link" href="https://reefguide.org/carib/blueparrot.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Blue Parrotfish</div>
+    <div class="card-latin">Scarus coeruleus · Family Scaridae</div>
+    <p class="card-text">Large parrotfish to 60–90 cm, uniformly bright blue — one of the very few Caribbean fish nearly monochromatic — with a yellow patch on the snout in large adults. Massive fused blue beak is prominent. Adults solitary at deeper reef zones (8–25 m). Listed among the three large parrotfish at Lindsey's Back Porch. Populations have declined severely Caribbean-wide; Turneffe's MPA protection is critical.</p>
+    <p class="card-text">Aggressive bioerodor; constant rasping creates clouds of fine sediment. IUCN: Near Threatened.</p>
+    <a class="card-link" href="https://reefguide.org/carib/blueparrot.html" target="_blank">🔗 Florent's Guide — Blue Parrotfish</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/rainbowparrot1.jpg" alt="Rainbow Parrotfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦜</div><div class="ph-name">Rainbow Parrotfish</div><a class="ph-link" href="https://reefguide.org/carib/rainbowparrot.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon (large)</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Rainbow Parrotfish</div>
+    <div class="card-latin">Scarus guacamaia · Family Scaridae</div>
+    <p class="card-text">The largest parrotfish in the Atlantic to 120 cm in TP males. Adults have a green body with orange-edged scales, bright green and orange facial markings, and an electric blue-green beak. Turneffe is one of the few remaining places where large specimens are reliably encountered. Unusual ecological dependency: juveniles require mangrove habitats — directly linking Turneffe's mangrove systems to its reef parrotfish populations.</p>
+    <p class="card-text">Among the most significant bioeroders on the reef. IUCN: Near Threatened; locally extirpated in many parts of the Caribbean.</p>
+    <a class="card-link" href="https://reefguide.org/carib/rainbowparrot.html" target="_blank">🔗 Florent's Guide — Rainbow Parrotfish</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/redbandparrot1.jpg" alt="Redband Parrotfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦜</div><div class="ph-name">Redband / Reef Parrotfish</div><a class="ph-link" href="https://reefguide.org/carib/redbandparrot.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Redband / Reef Parrotfish</div>
+    <div class="card-latin">Sparisoma aurofrenatum · Family Scaridae</div>
+    <p class="card-text">Medium parrotfish to 36 cm; IP fish are dull brown-red; TP males display a green body with an orange-red cheek stripe and an orange-red blotch behind the pectoral fin. One of the most commonly observed parrotfish on Turneffe's shallower reefs at 1–20 m, often grazing openly over coral rubble.</p>
+    <p class="card-text">Highly active daytime grazer of algae and detritus; important link in coral reef nutrient cycling. Produces mucous cocoon at night. Abundant throughout Turneffe. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/redbandparrot.html" target="_blank">🔗 Florent's Guide — Redband Parrotfish</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== VIII. BUTTERFLYFISH ===== -->
+<div class="section-header"><div class="icon">🦋</div><div><h2>VIII. Butterflyfish</h2><div class="latin">Family Chaetodontidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/bandedbutterfly1.jpg" alt="Banded Butterflyfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦋</div><div class="ph-name">Banded Butterflyfish</div><a class="ph-link" href="https://reefguide.org/carib/bandedbutterfly.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Banded Butterflyfish</div>
+    <div class="card-latin">Chaetodon striatus · Family Chaetodontidae</div>
+    <p class="card-text">White body with four bold dark vertical bands and a small protrusible snout. To 15 cm. Commonly found in pairs at 2–20 m over coral heads throughout Turneffe. Dietary generalist — coral polyps, polychaete worms, and crustaceans — which has allowed it to maintain stable populations despite declining coral cover.</p>
+    <p class="card-text">Monogamous long-term pair bonds; patrols a home range together. Abundant throughout Turneffe. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/bandedbutterfly.html" target="_blank">🔗 Florent's Guide — Banded Butterflyfish</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/foureyebutterflyfish1.jpg" alt="Foureye Butterflyfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦋</div><div class="ph-name">Foureye Butterflyfish</div><a class="ph-link" href="https://reefguide.org/carib/foureyebutterflyfish.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Foureye Butterflyfish</div>
+    <div class="card-latin">Chaetodon capistratus · Family Chaetodontidae</div>
+    <p class="card-text">Named for a large black spot ringed in white on the rear flank — a false "eye" that misleads predators about head orientation. White body with fine chevron lines, a dark eye bar, and yellow fins. To 15 cm. Monogamous pairs at 2–20 m. One of the most coral-dependent Caribbean species — abundance correlates with live coral cover, making it a useful reef health indicator.</p>
+    <p class="card-text">Feeds almost entirely on coral polyps (Montastraea spp.). Very common at Turneffe's shallower reefs. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/foureyebutterflyfish.html" target="_blank">🔗 Florent's Guide — Foureye Butterflyfish</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== IX. MORAY EELS ===== -->
+<div class="section-header"><div class="icon">🐍</div><div><h2>IX. Moray Eels</h2><div class="latin">Family Muraenidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/greenmoray1.jpg" alt="Green Moray" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐍</div><div class="ph-name">Green Moray Eel</div><a class="ph-link" href="https://reefguide.org/carib/greenmoray.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Green Moray Eel</div>
+    <div class="card-latin">Gymnothorax funebris · Family Muraenidae</div>
+    <p class="card-text">Largest Atlantic moray to 2.4 m. Despite brilliant green color, the skin is actually brown — yellow mucous over blue-gray skin produces the green. Constantly opens and closes mouth to pump water over gills — not aggression. Found throughout Turneffe's reef crevices and ledges at all depths to 30 m. Known to cooperate with groupers during hunts — the grouper "points" toward hidden prey and the moray flushes it out.</p>
+    <p class="card-text">Nocturnal ambush predator feeding on fish, octopus, crustaceans, and squid. Bites to divers are almost always defensive reactions to an unaware hand. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/greenmoray.html" target="_blank">🔗 Florent's Guide — Green Moray Eel</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/spottedmoray1.jpg" alt="Spotted Moray" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐍</div><div class="ph-name">Spotted Moray Eel</div><a class="ph-link" href="https://reefguide.org/carib/spottedmoray.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Spotted Moray Eel</div>
+    <div class="card-latin">Gymnothorax moringa · Family Muraenidae</div>
+    <p class="card-text">White to cream ground color densely covered with small dark brown spots coalescing into blotches toward the tail; white mouth interior. To 1.2 m. Common at Turneffe's crevices and ledges at 1–20 m. Specifically documented at Calabash Cut and on Blue Hole wall dives by Turneffe operators. Primarily nocturnal; feeds on small fish, shrimp, crab, and octopus.</p>
+    <p class="card-text">Less likely to bite than the green moray when undisturbed. Very common throughout the Caribbean; near-certain sighting on any Turneffe dive. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/spottedmoray.html" target="_blank">🔗 Florent's Guide — Spotted Moray</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/goldentailmoray1.jpg" alt="Goldentail Moray" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐍</div><div class="ph-name">Goldentail Moray</div><a class="ph-link" href="https://reefguide.org/carib/goldentailmoray.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Goldentail Moray ("Spotted Eel" — inferred)</div>
+    <div class="card-latin">Muraena miliaris · Family Muraenidae</div>
+    <div class="note-badge">⚠ "Spotted eel" listed separately — likely this species</div>
+    <p class="card-text">Small vivid moray to 60 cm; bright yellow body covered with tiny dark brown spots and a distinctively bright yellow tail tip. Extremely common at Turneffe in shallow coral rubble and ledge habitat at 2–15 m. Its diminutive, colorful form is hard to confuse with the larger spotted moray once seen. Specifically noted by Dive-the-World at Chinaman's Wall at Turneffe.</p>
+    <p class="card-text">Feeds on small fish and crustaceans via crevice-ambush strategy. One of the most commonly photographed Caribbean morays due to its vivid coloration. IUCN: Not Evaluated.</p>
+    <a class="card-link" href="https://reefguide.org/carib/goldentailmoray.html" target="_blank">🔗 Florent's Guide — Goldentail Moray</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== X. SQUIRRELFISH ===== -->
+<div class="section-header"><div class="icon">🔴</div><div><h2>X. Squirrelfish</h2><div class="latin">Family Holocentridae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/squirrel1.jpg" alt="Squirrelfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🔴</div><div class="ph-name">Squirrelfish</div><a class="ph-link" href="https://reefguide.org/carib/squirrel.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Squirrelfish</div>
+    <div class="card-latin">Holocentrus adscensionis · Family Holocentridae</div>
+    <p class="card-text">Vivid red to orange-red body with horizontal white stripes, large eyes, and prominent spiny dorsal fin. To 35 cm. Shelters in reef crevices and under ledges throughout Turneffe at 2–30 m, typically in small groups. Large eyes indicate nocturnal lifestyle. Emerges at dusk to forage over reef and sand for crustaceans, worms, and juvenile fish.</p>
+    <p class="card-text">Produces sounds by stridulation (grinding pharyngeal teeth) as territorial warning — audible to nearby divers. Abundant at sites with structural complexity like the Cathedral and Coliseum. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/squirrel.html" target="_blank">🔗 Florent's Guide — Squirrelfish</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XI. SCORPIONFISH & LIONFISH ===== -->
+<div class="section-header"><div class="icon">🦂</div><div><h2>XI. Scorpionfish &amp; Lionfish</h2><div class="latin">Family Scorpaenidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/scorpionfish1.jpg" alt="Spotted Scorpionfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦂</div><div class="ph-name">Spotted Scorpionfish</div><a class="ph-link" href="https://reefguide.org/carib/scorpionfish.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Spotted Scorpionfish</div>
+    <div class="card-latin">Scorpaena plumieri · Family Scorpaenidae</div>
+    <p class="card-text">Master of camouflage to 45 cm; mottled brown, red, white, and black that renders it nearly indistinguishable from encrusted reef substrate. Elaborate skin flaps (cirri) on head and body further disrupt its outline. Found motionless on ledges and sandy areas at 2–30 m throughout Turneffe. Dive-the-World specifically notes them "resting stationery but fully alert" at Turneffe's northern reef flats.</p>
+    <p class="card-text">Ambush predator that engulfs prey with explosive speed. 13 venomous dorsal spines deliver intensely painful wounds if stepped on. Completely harmless if not disturbed. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/scorpionfish.html" target="_blank">🔗 Florent's Guide — Spotted Scorpionfish</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/lionfish1.jpg" alt="Lionfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦂</div><div class="ph-name">Red Lionfish</div><a class="ph-link" href="https://reefguide.org/carib/lionfish.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common (invasive)</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Red Lionfish</div>
+    <div class="card-latin">Pterois volitans · Family Scorpaenidae</div>
+    <p class="card-text">Indo-Pacific invasive now established throughout the Caribbean since the 1990s. Unmistakable: 13 elongated venomous dorsal spines fanned dramatically, boldly striped red-white-brown body, and long pectoral-fin rays with membranous webbing. To 38 cm. At Turneffe, described as occupying "every small ledge." Dive operators actively participate in lionfish culling programs.</p>
+    <p class="card-text">Generalist ambush predator that can reduce local reef fish populations by up to 90% in some areas. Caribbean fish have no innate avoidance behavior toward lionfish. Spectacular photographic subject despite ecological threat. Venomous spines: exercise caution. IUCN: Not Evaluated (invasive population).</p>
+    <a class="card-link" href="https://reefguide.org/carib/lionfish.html" target="_blank">🔗 Florent's Guide — Lionfish</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XII. TOADFISH ===== -->
+<div class="section-header"><div class="icon">🐸</div><div><h2>XII. Toadfish</h2><div class="latin">Family Batrachoididae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/sanopusastrifer1.jpg" alt="Whitespotted Toadfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐸</div><div class="ph-name">Whitespotted Toadfish</div><a class="ph-link" href="https://reefguide.org/carib/sanopusastrifer.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-endemic">Endemic / Rare</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Whitespotted Toadfish</div>
+    <div class="card-latin">Sanopus splendidus · Family Batrachoididae</div>
+    <p class="card-text"><strong>ENDEMIC TO TURNEFFE ATOLL.</strong> Occurs nowhere else on Earth — one of the most coveted sightings in Caribbean diving. Dark brown body with white spots and a remarkable "beard" of fleshy lappets around the wide, upturned mouth. To 20 cm. Typically found peering from a reef hole with only the head visible. Dive-the-World calls it "the most highly-prized sighting" at the atoll.</p>
+    <p class="card-text">Ambush predator at hole entrance. Produces a distinctive foghorn-like call audible to divers — particularly during spring breeding season. Finding one requires patient inspection of reef holes on the flat zones. IUCN: Data Deficient.</p>
+    <a class="card-link" href="https://reefguide.org/carib/sanopusastrifer.html" target="_blank">🔗 Florent's Guide — Whitespotted Toadfish</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XIII. BARRACUDA / TRUMPETFISH / BONEFISH ===== -->
+<div class="section-header"><div class="icon">🐟</div><div><h2>XIII. Barracuda · Trumpetfish · Bonefish</h2><div class="latin">Families Sphyraenidae · Aulostomidae · Albulidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/barracuda1.jpg" alt="Great Barracuda" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐟</div><div class="ph-name">Great Barracuda</div><a class="ph-link" href="https://reefguide.org/carib/barracuda.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Great Barracuda</div>
+    <div class="card-latin">Sphyraena barracuda · Family Sphyraenidae</div>
+    <p class="card-text">Apex pelagic predator to 2 m; torpedo-shaped, silver-gray above with irregular dark flank blotches and visible razor-sharp teeth. Large solitary individuals routinely hang motionless in mid-water near drop-offs at The Elbow and Pelican Wall. Highly curious — often follows divers, drawn by reflections mimicking small fish.</p>
+    <p class="card-text">Burst-speed predator (up to 43 km/h). Unprovoked attacks on divers extremely rare; the few documented cases involved murky water and shiny jewelry. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/barracuda.html" target="_blank">🔗 Florent's Guide — Great Barracuda</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/trumpet1.jpg" alt="Trumpetfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐟</div><div class="ph-name">Trumpetfish</div><a class="ph-link" href="https://reefguide.org/carib/trumpet.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Trumpetfish</div>
+    <div class="card-latin">Aulostomus maculatus · Family Aulostomidae</div>
+    <p class="card-text">Unmistakable elongated fish to 80 cm with long tubular snout and a single chin barbel. Highly variable in color (brown, yellow, grey, blue-green) and can change rapidly. Masters of stealth — "shadows" larger fish like parrotfish to approach prey, and hovers vertically head-down among sea fans. Present on virtually every Turneffe dive.</p>
+    <p class="card-text">Vacuum "pipette strike" sucks in prey from up to one body-length away. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/trumpet.html" target="_blank">🔗 Florent's Guide — Trumpetfish</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/bonefish1.jpg" alt="Bonefish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐟</div><div class="ph-name">Bonefish</div><a class="ph-link" href="https://reefguide.org/carib/bonefish.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common (flats)</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Bonefish</div>
+    <div class="card-latin">Albula vulpes · Family Albulidae</div>
+    <p class="card-text">Slender, silver torpedo-shaped fish to 90 cm with conical overhanging snout and deeply forked tail. At Turneffe primarily encountered on the shallow, sandy back-reef flats of the western and interior atoll — not typically on reef dives, making your sighting noteworthy. Turneffe's bonefish are larger than average for Belize; 7–10 lb fish caught regularly. Mandatory catch-and-release since 2009.</p>
+    <p class="card-text">Wary flats predator feeding on crustaceans, worms, and small fish. World-class fly-fishing target. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/bonefish.html" target="_blank">🔗 Florent's Guide — Bonefish</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XIV. SURGEONFISH ===== -->
+<div class="section-header"><div class="icon">💙</div><div><h2>XIV. Surgeonfish &amp; Tang</h2><div class="latin">Family Acanthuridae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/bluetang1.jpg" alt="Blue Tang" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">💙</div><div class="ph-name">Blue Tang</div><a class="ph-link" href="https://reefguide.org/carib/bluetang.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Very Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Blue Tang</div>
+    <div class="card-latin">Acanthurus coeruleus · Family Acanthuridae</div>
+    <p class="card-text">One of the most abundant fish on Turneffe's reef. Adults uniformly bright blue with a yellow spine at the tail base — the retractable "scalpel" that gives the family its name. Juveniles are bright yellow and were long considered a separate species. To 31 cm. Found in large feeding schools grazing across coral and rubble at 2–20 m. Often in mixed schools with ocean surgeonfish and doctorfish.</p>
+    <p class="card-text">Herbivore critical to preventing algal overgrowth of corals. Individuals within a school flash between blue and near-white in social signaling. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/bluetang.html" target="_blank">🔗 Florent's Guide — Blue Tang</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XV. BASSLETS ===== -->
+<div class="section-header"><div class="icon">💜</div><div><h2>XV. Basslets</h2><div class="latin">Family Grammatidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/fairybasslet1.jpg" alt="Fairy Basslet" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">💜</div><div class="ph-name">Fairy Basslet</div><a class="ph-link" href="https://reefguide.org/carib/fairybasslet.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Fairy Basslet (Royal Gramma)</div>
+    <div class="card-latin">Gramma loreto · Family Grammatidae</div>
+    <p class="card-text">Only 8 cm; front half electric purple-violet, rear half bright golden-yellow — an unmistakable bicolor pattern. Small black spot on front dorsal fin and faint dark eye line. Extremely common under ledges, in reef overhangs, and near cave entrances at 3–20 m throughout Turneffe. Notable behavior: always orients belly toward the nearest substrate — appearing to swim upside-down beneath overhangs.</p>
+    <p class="card-text">Feeds on zooplankton and parasites at cleaning stations. Protogynous hermaphrodite; dominant individual in group is male. A must-photograph subject on any Turneffe dive. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/fairybasslet.html" target="_blank">🔗 Florent's Guide — Fairy Basslet</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XV-B. GOBIES ===== -->
+<div class="section-header"><div class="icon">🐟</div><div><h2>XV-B. Gobies</h2><div class="latin">Family Gobiidae · Genus Elacatinus</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/cleaninggoby1.jpg" alt="Cleaning Goby" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐟</div><div class="ph-name">Cleaning Goby</div><a class="ph-link" href="https://reefguide.org/carib/cleaninggoby.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Cleaning Goby</div>
+    <div class="card-latin">Elacatinus genie · Family Gobiidae</div>
+    <div class="note-badge">⚠ Multiple Elacatinus species present at Turneffe — exact ID uncertain without close examination</div>
+    <p class="card-text">A tiny but ecologically outsized fish reaching only 4 cm, the cleaning goby is one of several closely related <em>Elacatinus</em> cleaning gobies found on Caribbean reefs. <em>E. genie</em> is distinguished by a bright yellow snout-tip V-stripe that fades to a pale bluish-white lateral stripe running to the tail on a dark body — giving the genus its common name "neon gobies." Found perched on coral heads, sponges, and brain corals at cleaning stations at 1–25 m depth throughout Turneffe. The Sharknose Goby (<em>E. evelynae</em>) — which has a more prominent yellow V at the snout — is also present in Belize and may be encountered alongside or instead of <em>E. genie</em>; field separation of the two species requires careful attention to the snout stripe color and intensity.</p>
+    <p class="card-text">Cleaning gobies are dedicated mutualists, deriving their entire diet from ectoparasites, dead tissue, and mucus removed from "client" fish that visit their cleaning stations. Larger fish — including groupers, parrotfish, angelfish, and even moray eels — adopt a distinctive head-up or mouth-open "invitation" posture at the station, signaling their willingness to be cleaned and their temporary suppression of predatory behavior. The gobies in turn perform a tactile "dance" on the client's body. Cleaning stations are among the most ecologically important micro-habitats on the reef, influencing the health of dozens of client species simultaneously. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/cleaninggoby.html" target="_blank">🔗 Florent's Guide — Cleaning Goby</a>
+    <a class="card-link" href="https://www.reef.org/sites/default/files/2017CleaningGobiesCheatsheet.pdf" target="_blank" style="margin-left:10px;">📋 REEF.org — Cleaning Gobies ID Cheatsheet</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XVI. DAMSELS ===== -->
+<div class="section-header"><div class="icon">🐟</div><div><h2>XVI. Damselfish &amp; Sergeant Major</h2><div class="latin">Family Pomacentridae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/sergeantmajor1.jpg" alt="Sergeant Major" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐟</div><div class="ph-name">Sergeant Major</div><a class="ph-link" href="https://reefguide.org/carib/sergeantmajor.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Very Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Sergeant Major</div>
+    <div class="card-latin">Abudefduf saxatilis · Family Pomacentridae</div>
+    <p class="card-text">White to pale yellow body with five bold black vertical stripes. To 23 cm. Found in large aggregations at surface and upper reef zone (0–15 m), often at the base of dive boats and in current-facing reef cuts. Males guarding egg masses turn deep blue-purple and become aggressively territorial — nipping at any passing fish or diver. One of the most abundant fish on any Turneffe dive.</p>
+    <p class="card-text">Omnivore feeding on algae, zooplankton, small invertebrates, and fish eggs. Territorial nest-guarding behavior is excellent for behavioral observation. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/sergeantmajor.html" target="_blank">🔗 Florent's Guide — Sergeant Major</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/bicolordamsel1.jpg" alt="Bicolor Damselfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐟</div><div class="ph-name">Damselfishes</div><a class="ph-link" href="https://reefguide.org/carib/bicolordamsel.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Damselfishes (various spp.)</div>
+    <div class="card-latin">Stegastes spp. &amp; Chromis spp. · Family Pomacentridae</div>
+    <div class="note-badge">⚠ Multiple species likely — most common listed</div>
+    <p class="card-text">Turneffe hosts multiple species: bicolor damselfish (S. partitus — dark rear/yellow front), threespot damselfish (S. planifrons — three spots as juvenile), dusky damselfish (S. adustus — dark brown), and blue chromis (Chromis cyanea — electric blue). All 8–15 cm at 1–25 m. Stegastes species are notorious for fiercely defending algae garden territories — attacking divers, octopuses, even nurse sharks.</p>
+    <p class="card-text">Chromis species school in open water above reef feeding on zooplankton. Together these species represent the highest-density fish populations on any Turneffe dive. IUCN: Least Concern (all spp.).</p>
+    <a class="card-link" href="https://reefguide.org/carib/bicolordamsel.html" target="_blank">🔗 Florent's Guide — Bicolor Damselfish</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XVII. TRIGGERFISH ===== -->
+<div class="section-header"><div class="icon">🐡</div><div><h2>XVII. Triggerfish</h2><div class="latin">Family Balistidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/queentrigger1.jpg" alt="Queen Triggerfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐡</div><div class="ph-name">Queen Triggerfish</div><a class="ph-link" href="https://reefguide.org/carib/queentrigger.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Queen Triggerfish</div>
+    <div class="card-latin">Balistes vetula · Family Balistidae</div>
+    <p class="card-text">Large spectacular triggerfish to 60 cm; blue and yellow facial stripes radiating from eye and mouth, greenish-blue body with pale yellow below, and dramatically elongated dorsal and caudal fin filaments in adults. Common on reef and rubble at 3–30 m throughout Turneffe. The first dorsal spine locks erect and can only be released by depressing the smaller second spine — hence "trigger."</p>
+    <p class="card-text">Famous for "blowing" sea urchins with jets of water to flip them and expose the vulnerable underside. Bold and curious around divers. IUCN: Near Threatened.</p>
+    <a class="card-link" href="https://reefguide.org/carib/queentrigger.html" target="_blank">🔗 Florent's Guide — Queen Triggerfish</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/blackdurgon1.jpg" alt="Black Durgon" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐡</div><div class="ph-name">Black Durgon</div><a class="ph-link" href="https://reefguide.org/carib/blackdurgon.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Black Durgon</div>
+    <div class="card-latin">Melichthys niger · Family Balistidae</div>
+    <p class="card-text">Your entry "a black trigger fish with a cool yellow or silver stripe where its dorsal fins attached" is a precise description of the black durgon — nearly uniformly black with distinctive pale blue-white lines at the base of both the dorsal and anal fins. To 50 cm. Commonly found schooling in small groups of 5–20 near reef edges and drop-offs at 5–25 m, hovering in current. Common on Turneffe's eastern wall dive sites.</p>
+    <p class="card-text">Omnivore feeding on algae, zooplankton, sponges, and small invertebrates. Less territorial than most triggerfish; tends to school. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/blackdurgon.html" target="_blank">🔗 Florent's Guide — Black Durgon</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XVIII. BOXFISH ===== -->
+<div class="section-header"><div class="icon">📦</div><div><h2>XVIII. Boxfish, Trunkfish &amp; Cowfish</h2><div class="latin">Family Ostraciidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/smoothtrunk1.jpg" alt="Smooth Trunkfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">📦</div><div class="ph-name">Smooth Trunkfish</div><a class="ph-link" href="https://reefguide.org/carib/smoothtrunk.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Smooth Trunkfish</div>
+    <div class="card-latin">Lactophrys triqueter · Family Ostraciidae</div>
+    <p class="card-text">Box-shaped fish encased in a rigid hexagonal bony carapace. To 30 cm; dark brown to black with scattered white spots; fins protrude from openings in the carapace. Swims with characteristic "sculling" motion of pectoral and caudal fins. Found throughout Turneffe's reef and rubble zones at 3–25 m, typically solitary, foraging slowly. A charming, unhurried fish that seems oblivious to divers.</p>
+    <p class="card-text">Roots through sandy substrate with jets of water from its small mouth. Secretes toxic mucus (pahutoxin) when stressed. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/smoothtrunk.html" target="_blank">🔗 Florent's Guide — Smooth Trunkfish</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/honeycomb1.jpg" alt="Honeycomb Cowfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">📦</div><div class="ph-name">Honeycomb Cowfish</div><a class="ph-link" href="https://reefguide.org/carib/honeycomb.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Honeycomb Cowfish</div>
+    <div class="card-latin">Acanthostracion polygonius · Family Ostraciidae</div>
+    <p class="card-text">Medium ostraciid to 50 cm; large hexagonal scales with pale centers creating a distinct honeycomb mesh on a yellowish-tan body. Two prominent forward-pointing "horns" above the eyes give the "cowfish" name. Specifically listed by Turneffe operators at The Aquarium and coral garden sites. Encountered foraging slowly over coral and rubble at 2–15 m.</p>
+    <p class="card-text">Blows water jets to excavate invertebrates; also grazes sponges, tunicates, and algae. Secretes toxins when stressed. Ungainly appearance and docile nature make it an endearing photographic subject. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/honeycomb.html" target="_blank">🔗 Florent's Guide — Honeycomb Cowfish</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XIX. JAWFISH ===== -->
+<div class="section-header"><div class="icon">🪨</div><div><h2>XIX. Jawfish</h2><div class="latin">Family Opistognathidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/jawfish3.jpg" alt="Yellowhead Jawfish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🪨</div><div class="ph-name">Yellowhead Jawfish</div><a class="ph-link" href="https://reefguide.org/carib/jawfish.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Yellowhead Jawfish</div>
+    <div class="card-latin">Opistognathus aurifrons · Family Opistognathidae</div>
+    <p class="card-text">Small fish (10 cm) living entirely within a self-excavated burrow in sandy substrate. Pale yellow to cream head with large expressive eyes; body tapers to translucent tail. Found in sandy areas adjacent to Turneffe's reef — Calabash Caye sand flats are specifically documented by Turneffe Flats Resort. Your entry "Yellowhead jawfish in a hole" is an ideal description of its characteristic behavior.</p>
+    <p class="card-text">Males are mouthbrooders, incubating a clutch of eggs in the buccal cavity for 7–9 days. Approach requires glacial patience. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/jawfish.html" target="_blank">🔗 Florent's Guide — Yellowhead Jawfish</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XX. SAND DIVER ===== -->
+<div class="section-header"><div class="icon">🏖️</div><div><h2>XX. Sand Diver</h2><div class="latin">Family Synodontidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/sanddiver1.jpg" alt="Sand Diver" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🏖️</div><div class="ph-name">Sand Diver</div><a class="ph-link" href="https://reefguide.org/carib/sanddiver.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Sand Diver (Lizardfish)</div>
+    <div class="card-latin">Synodus intermedius · Family Synodontidae</div>
+    <p class="card-text">Cylindrical, bottom-dwelling predator to 35 cm with a distinctly reptilian upturned head, large mouth with needle-like teeth visible even when closed, and pale tan-cream body with reddish-brown bars. Commonly found resting motionless on sandy substrate at 3–20 m throughout Turneffe, propped at an angle on pectoral fins with head raised. Its immobility makes it easy to approach to within centimeters.</p>
+    <p class="card-text">One of the fastest strike speeds recorded among reef fish; launches from substrate to intercept small fish passing overhead. Completely harmless to divers. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/sanddiver.html" target="_blank">🔗 Florent's Guide — Sand Diver</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XXI. SPOTTED DRUM ===== -->
+<div class="section-header"><div class="icon">🥁</div><div><h2>XXI. Spotted Drum</h2><div class="latin">Family Sciaenidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/spotteddrum1.jpg" alt="Spotted Drum" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🥁</div><div class="ph-name">Spotted Drum</div><a class="ph-link" href="https://reefguide.org/carib/spotteddrum.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Spotted Drum</div>
+    <div class="card-latin">Equetus punctatus · Family Sciaenidae</div>
+    <p class="card-text">One of the most visually striking small fish on Caribbean reefs. Adults to 27 cm; bold horizontal black and white stripes on head, white body with dense black spots, and a dramatically elongated first dorsal fin — ribbon-like, as tall as the fish is long. Shelters under ledges and in cave entrances, typically alone, at 3–30 m. Found at Turneffe's Calabash Chutes site per operator reports.</p>
+    <p class="card-text">Swims in tight, repetitive circles under ledges — an almost hypnotic spiraling pattern whose purpose is not fully understood. Juveniles have an impossibly elongated first dorsal fin nearly twice their body length. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/spotteddrum.html" target="_blank">🔗 Florent's Guide — Spotted Drum</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/spotteddrum_juv1.jpg" alt="Juvenile Spotted Drum" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🥁</div><div class="ph-name">Juvenile Spotted Drum</div><a class="ph-link" href="https://reefguide.org/carib/spotteddrum.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-rare">Rare (juvenile)</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Juvenile Spotted Drum</div>
+    <div class="card-latin">Equetus punctatus (juv.) · Family Sciaenidae</div>
+    <p class="card-text">Your explicit notation of a juvenile as a separate sighting is warranted — juveniles look almost entirely unlike adults and are frequently unrecognized. Entirely black body with bold white horizontal stripes on the head and a first dorsal fin extending 2–3× the body length, looking like a billowing white pennant. Shelter in extremely shaded crevices and are far less commonly encountered than adults.</p>
+    <p class="card-text">The prolonged dorsal fin likely functions in agonistic displays or predator deterrence. As the fish grows, the fin gradually shortens relative to body size and the spotted adult pattern develops. Considered among the most memorable small-fish sightings at Turneffe. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/spotteddrum.html" target="_blank">🔗 Florent's Guide — Spotted Drum (juv.)</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XXII. BERMUDA CHUB ===== -->
+<div class="section-header"><div class="icon">🐟</div><div><h2>XXII. Bermuda Chub</h2><div class="latin">Family Kyphosidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/chub1.jpg" alt="Bermuda Chub" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐟</div><div class="ph-name">Bermuda Chub</div><a class="ph-link" href="https://reefguide.org/carib/chub.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Bermuda Chub</div>
+    <div class="card-latin">Kyphosus sectatrix · Family Kyphosidae</div>
+    <p class="card-text">Robust oval-bodied fish to 76 cm; uniform dark grey to silvery-grey with faint bronze horizontal lines. Schools common in the upper water column above Turneffe's reef, hovering in loose aggregations near current-facing walls and the surface zone at 1–15 m. A large, stocky fish that can be impressive in numbers.</p>
+    <p class="card-text">Herbivore feeding on benthic algae and drifting algal mats. Serves as important biomass in reef food webs, targeted by large sharks and groupers. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/chub.html" target="_blank">🔗 Florent's Guide — Bermuda/Gray Chub</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XXIII. DOLPHIN ===== -->
+<div class="section-header"><div class="icon">🐬</div><div><h2>XXIII. Dolphins</h2><div class="latin">Order Cetacea · Family Delphinidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/bottlenosedolphin1.jpg" alt="Bottlenose Dolphin" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐬</div><div class="ph-name">Bottlenose Dolphin</div><a class="ph-link" href="https://reefguide.org/carib/bottlenosedolphin.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Bottlenose Dolphin</div>
+    <div class="card-latin">Tursiops truncatus · Family Delphinidae</div>
+    <p class="card-text">A resident pod of bottlenose dolphins is confirmed in Turneffe's south lagoon. To 3.8 m; uniformly grey with lighter belly. Known to approach divers and boats at Turneffe — a pod has been documented "buzzing" divers on drift dives at The Elbow per Turneffe Flats Resort operators. Spotted dolphins (Stenella frontalis) also regularly hunt Turneffe's waters; your sighting could be either species.</p>
+    <p class="card-text">Hunt cooperatively, herding reef fish into tight bait balls. An encounter during a dive is one of Turneffe's most memorable experiences. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/bottlenosedolphin.html" target="_blank">🔗 Florent's Guide — Bottlenose Dolphin</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XXIV. SEA TURTLES ===== -->
+<div class="section-header"><div class="icon">🐢</div><div><h2>XXIV. Sea Turtles</h2><div class="latin">Order Testudines · Family Cheloniidae</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/loggerheadturtle1.jpg" alt="Loggerhead Turtle" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐢</div><div class="ph-name">Loggerhead Turtle</div><a class="ph-link" href="https://reefguide.org/carib/loggerheadturtle.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Loggerhead Sea Turtle</div>
+    <div class="card-latin">Caretta caretta · Family Cheloniidae</div>
+    <p class="card-text">Large turtle to 90 cm carapace length and 135 kg; named for its disproportionately large broad head accommodating powerful jaw muscles capable of crushing conch shells. Five lateral scute pairs distinguish it from the hawksbill (four). At Turneffe, loggerheads are less common than hawksbill or green turtles — your sighting is noteworthy. Little Calabash dive site near Blackbird is noted for a "resident loggerhead turtle."</p>
+    <p class="card-text">Benthic feeder targeting mollusks, crustaceans, and echinoderms. Long-lived (70+ years). IUCN: Vulnerable. Turneffe's MPA provides critical protection during inter-nesting periods.</p>
+    <a class="card-link" href="https://reefguide.org/carib/loggerheadturtle.html" target="_blank">🔗 Florent's Guide — Loggerhead Turtle</a>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== XXV+. INVERTEBRATES ===== -->
+<div class="section-header"><div class="icon">🦞</div><div><h2>XXV–XXIX. Invertebrates, Echinoderms, Mollusks &amp; Worms</h2><div class="latin">Phyla Crustacea · Echinodermata · Mollusca · Annelida · Cnidaria</div></div></div>
+<div class="species-grid">
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/spinylobster1.jpg" alt="Spiny Lobster" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦞</div><div class="ph-name">Spiny Lobster</div><a class="ph-link" href="https://reefguide.org/carib/spinylobster.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Caribbean Spiny Lobster</div>
+    <div class="card-latin">Panulirus argus · Family Palinuridae</div>
+    <p class="card-text">To 45 cm; two large forward-pointing rostral horns, spiny reddish-brown carapace, and long antennae exceeding body length. Lacks the large claws of Atlantic lobsters. Found in crevices, under ledges, and in cave entrances at 1–30 m throughout Turneffe. The most economically important marine species in Belize. TASA actively manages a sustainable lobster fishery; March is within the open fishing season.</p>
+    <p class="card-text">Nocturnal omnivore feeding on mollusks, worms, and crustaceans. Famous for large "lobster march" migrations in autumn — single-file queues of hundreds walking across the sea floor. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://en.wikipedia.org/wiki/Panulirus_argus" target="_blank">🔗 Wikipedia — Caribbean Spiny Lobster</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/spanishlobster1.jpg" alt="Slipper Lobster" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦞</div><div class="ph-name">Slipper / Spanish Lobster</div><a class="ph-link" href="https://reefguide.org/carib/spanishlobster.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Slipper Lobster / "Cockroach Lobster"</div>
+    <div class="card-latin">Scyllarides aequinoctialis · Family Scyllaridae</div>
+    <p class="card-text">Squat, heavily armored crustacean to 30 cm; broad flat antennae function as shovels, orange-brown carapace with heavy tubercles. Completely lacks the spiny rostral horns and long antennae of Panulirus. Your "cockroach lobster" entry is a widely used diver nickname for this species. Significantly less common than spiny lobster; nocturnal and hides in deep crevices during daylight. Your daytime sighting is noteworthy.</p>
+    <p class="card-text">Feeds primarily on bivalves and gastropods; crushes hard shells with strong mandibles. Swims backward rapidly via abdominal flexion escape reflex. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/spanishlobster.html" target="_blank">🔗 Florent's Guide — Spanish Lobster (Slipper Lobster)</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/queenconch1.jpg" alt="Queen Conch" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐚</div><div class="ph-name">Queen Conch</div><a class="ph-link" href="https://reefguide.org/carib/queenconch.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon (protected)</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Queen Conch</div>
+    <div class="card-latin">Lobatus gigas · Family Strombidae</div>
+    <p class="card-text">Massive gastropod to 35 cm shell length; large pink-lipped shell with a flared lip in mature adults, long eye stalks with bright blue eyes. Found on sandy substrate and seagrass beds throughout Turneffe. Seagrass beds serve as critical nursery habitat for juveniles. Economically and culturally critical to Belizeans. TASA actively manages conch populations at Turneffe. Can live 30+ years.</p>
+    <p class="card-text">Grazes on algae and detritus using a unique leaping locomotion using its pointed operculum as a vault pole. IUCN: Vulnerable. Listed under CITES Appendix II.</p>
+    <a class="card-link" href="https://reefguide.org/carib/queenconch.html" target="_blank">🔗 Florent's Guide — Queen Conch</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/reefoctopus1.jpg" alt="Caribbean Reef Octopus" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐙</div><div class="ph-name">Caribbean Reef Octopus</div><a class="ph-link" href="https://reefguide.org/carib/reefoctopus.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon (by day)</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Caribbean Reef Octopus</div>
+    <div class="card-latin">Octopus briareus · Family Octopodidae</div>
+    <p class="card-text">Arm span to 60 cm; capable of instantaneous color and texture changes from blue-green to red to mottled brown. Turneffe Flats Resort's dive blog specifically documents this species with mating season in January–February; by March females may be found guarding egg masses in reef holes. Typically in shallow reef zones at 1–15 m, usually in a crack with a "midden" of empty shells nearby.</p>
+    <p class="card-text">Primarily nocturnal predator hunting crustaceans, mollusks, and fish. Deploys ink containing tyrosinase disrupting predator olfaction. Intelligence is remarkable — known to avoid areas where they previously encountered predators. A daytime sighting at Turneffe is genuinely noteworthy. IUCN: Not Evaluated.</p>
+    <a class="card-link" href="https://reefguide.org/carib/reefoctopus.html" target="_blank">🔗 Florent's Guide — Caribbean Reef Octopus</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/reefsquid1.jpg" alt="Caribbean Reef Squid" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦑</div><div class="ph-name">Caribbean Reef Squid</div><a class="ph-link" href="https://reefguide.org/carib/reefsquid.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Caribbean Reef Squid</div>
+    <div class="card-latin">Sepioteuthis sepioidea · Family Loliginidae</div>
+    <p class="card-text">Small torpedo-shaped squid to 20 cm; found in small groups hovering in the water column just above the reef at 1–15 m. Distinguished by shortened rounded fins running nearly the full mantle length. Documented at Alfredo's dive site in the northeast sector of Turneffe. Will often hover at a fixed distance from an approaching diver, maintaining eye contact and "communicating" via rapidly changing iridescent chromatophore patterns.</p>
+    <p class="card-text">Their chromatophore communication system is one of the most sophisticated color-signaling systems in the animal kingdom. Hunt small fish and crustaceans cooperatively. IUCN: Not Evaluated.</p>
+    <a class="card-link" href="https://reefguide.org/carib/reefsquid.html" target="_blank">🔗 Florent's Guide — Caribbean Reef Squid</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/flamingo1.jpg" alt="Flamingo Tongue Cowrie" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐚</div><div class="ph-name">Flamingo Tongue Cowrie</div><a class="ph-link" href="https://reefguide.org/carib/flamingo.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Flamingo Tongue Cowrie</div>
+    <div class="card-latin">Cyphoma gibbosum · Family Ovulidae</div>
+    <p class="card-text">Small gastropod (2–4 cm) with pale mantle bearing a bold pattern of black-outlined orange circles extending over the shell. The mantle retracts when the animal is dead or stressed, leaving only a plain orange-pink shell — which is why empty flamingo tongue shells look nothing like live individuals. Found crawling on gorgonian sea fans, whips, and plumes at 3–20 m throughout Turneffe. Frequently misidentified as a nudibranch by inexperienced divers.</p>
+    <p class="card-text">Feeds exclusively on gorgonian soft tissue, leaving distinctive feeding trails of bare bleached skeleton. IUCN: Not Evaluated.</p>
+    <a class="card-link" href="https://reefguide.org/carib/flamingo.html" target="_blank">🔗 Florent's Guide — Flamingo Tongue</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/browngardeneel1.jpg" alt="Garden Eel" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🌱</div><div class="ph-name">Garden Eel</div><a class="ph-link" href="https://reefguide.org/carib/browngardeneel.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Garden Eel</div>
+    <div class="card-latin">Heteroconger longissimus · Family Congridae</div>
+    <p class="card-text">Forms dense colonies on sandy flats adjacent to Turneffe's reef — specifically documented at Calabash Caye chutes. Each individual lives in a vertical burrow with only the upper half extending into current to catch zooplankton. A colony of hundreds creates an otherworldly swaying meadow. To 40 cm; only the upper 10–15 cm typically visible above substrate. Colony retracts in a wave away from any approaching diver.</p>
+    <p class="card-text">Suspension feeders capturing particles on mucus-coated radioles. Pairs extend partially from adjacent burrows to mate without leaving. Patient approach at minimal depth required for close observation. IUCN: Not Evaluated.</p>
+    <a class="card-link" href="https://reefguide.org/carib/browngardeneel.html" target="_blank">🔗 Florent's Guide — Brown Garden Eel</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/urchin1.jpg" alt="Long-Spined Urchin" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦔</div><div class="ph-name">Sea Urchins</div><a class="ph-link" href="https://reefguide.org/carib/urchin.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Long-Spined Sea Urchin (and others)</div>
+    <div class="card-latin">Diadema antillarum &amp; Echinometra spp. · Phylum Echinodermata</div>
+    <p class="card-text">Diadema antillarum: black globose test with hollow brittle spines up to 30 cm — critical grazers of crustose coralline algae. Suffered a catastrophic Atlantic-wide die-off in 1983–84 (>95% mortality); populations slowly recovering at Turneffe's MPA. Rock-boring urchin (Echinometra viridis) and reef urchin (E. lucunter) are also common, sheltered in reef pits. The decline of Diadema is directly linked to subsequent algal overgrowth and reef degradation across the Caribbean.</p>
+    <p class="card-text">Queen triggerfish and porcupinefish are primary predators, flipping urchins to attack the vulnerable mouth side. IUCN: Diadema — Endangered.</p>
+    <a class="card-link" href="https://reefguide.org/carib/urchin.html" target="_blank">🔗 Florent's Guide — Long-Spined Urchin</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/balloonfish1.jpg" alt="Balloonfish / Porcupinefish" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🐡</div><div class="ph-name">Balloonfish / Porcupinefish</div><a class="ph-link" href="https://reefguide.org/carib/balloon.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Balloonfish / Porcupinefish</div>
+    <div class="card-latin">Diodon holocanthus · Family Diodontidae</div>
+    <div class="note-badge">⚠ Entry "Die iü" — interpreted as Diodon; confirm if possible</div>
+    <p class="card-text">To 35 cm; covered in long sharp spines that lay flat when relaxed and erect when the fish inflates with water into a near-perfect sphere. Tan to brown body with dark spots; large golden eyes. Found near reef and sandy areas at 1–20 m. Nocturnal predator feeding on hard-shelled invertebrates — sea urchins, mollusks, and crabs — crushed by powerful fused beak-like teeth.</p>
+    <p class="card-text">The inflation response is purely defensive; the fish also produces the potent neurotoxin tetrodotoxin, making it unpalatable. A charming, curious species that often approaches divers closely. IUCN: Least Concern.</p>
+    <a class="card-link" href="https://reefguide.org/carib/balloon.html" target="_blank">🔗 Florent's Guide — Balloonfish</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/seastar1.jpg" alt="Cushion Sea Star" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">⭐</div><div class="ph-name">Cushion Sea Star</div><a class="ph-link" href="https://reefguide.org/carib/seastar.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Cushion Sea Star</div>
+    <div class="card-latin">Oreaster reticulatus · Family Oreasteridae</div>
+    <p class="card-text">Largest sea star in the Caribbean to 50 cm diameter; cushion-like inflated body with five short broad arms, orange-red to tan-brown with a raised reticulate network on the aboral surface. Found on sandy and seagrass substrates at 0–30 m throughout Turneffe; common on sandy flats adjacent to reef. Your "Starfish" entry almost certainly refers to this species. Occasionally found in aggregations on sandy bottoms.</p>
+    <p class="card-text">Omnivore that feeds by everting its stomach over algae, sponges, and dead invertebrates. IUCN: Vulnerable; populations have declined from curio collection. Protected within Turneffe MPA.</p>
+    <a class="card-link" href="https://reefguide.org/carib/seastar.html" target="_blank">🔗 Florent's Guide — Cushion Sea Star</a>
+  </div>
+</div>
+
+  <div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/redhearturchin1.jpg" alt="Sand Dollar" onerror="this.classList.add('broken')">
+    <div class="img-placeholder" style="display:flex"><div class="emoji">⭕</div><div class="ph-name">Sand Dollar</div><a class="ph-link" href="https://www.inaturalist.org/taxa/255612-Clypeaster-rosaceus" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© iNaturalist</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Sand Dollar</div>
+    <div class="card-latin">Clypeaster rosaceus · Family Clypeasteridae</div>
+    <p class="card-text">The Caribbean sand dollar (*Clypeaster rosaceus*, also called the inflated sea biscuit) is the sand dollar species most commonly encountered by divers at Turneffe. Unlike the thin, flat sand dollars familiar from northern beaches, this species is noticeably dome-shaped and chunky — reaching up to 15 cm across and considerably thicker than its northern relatives. Living individuals are covered in dense, short, velvet-textured spines in shades of purple-green to brownish-tan; these spines are shed after death, leaving the familiar chalky white test with its five-petaled ambulacral groove pattern. Found on sandy and seagrass substrate adjacent to Turneffe's reef at 1–15 m, often partially buried or covered with bits of shell and seagrass held in place by tube feet.</p>
+    <p class="card-text">Like all clypeasteroids, the sand dollar moves slowly through sandy substrate using its spines, feeding on fine organic particles, detritus, and diatoms. It grinds coarse sediment particles using Aristotle's lantern mouthparts, and has been estimated to process several kilograms of sediment annually — making it an important bioturbator of sandy-bottom habitats. Largely nocturnal; during the day it tends to bury itself just beneath the surface. Not listed on Florent's Caribbean Guide; iNaturalist has the best verified photo collection for this species. IUCN: Not Evaluated.</p>
+    <a class="card-link" href="https://www.inaturalist.org/taxa/255612-Clypeaster-rosaceus" target="_blank">🔗 iNaturalist — Caribbean Sand Dollar</a>
+    <a class="card-link" href="https://en.wikipedia.org/wiki/Clypeaster_rosaceus" target="_blank" style="margin-left:10px;">🔗 Wikipedia — Clypeaster rosaceus</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/donkeycucumber1.jpg" alt="Donkey Dung Sea Cucumber" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🥒</div><div class="ph-name">Sea Cucumbers</div><a class="ph-link" href="https://reefguide.org/carib/donkeycucumber.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Donkey Dung &amp; Tiger Tail Sea Cucumbers</div>
+    <div class="card-latin">Holothuria mexicana &amp; H. thomasi · Family Holothuriidae</div>
+    <p class="card-text">Your "Donkey doug" and "tiger tail cucumber" entries refer to two of the most common holothurians at Turneffe. H. mexicana (donkey dung) is large, brown-black, and cylindrical to 45 cm — the most abundant large invertebrate on Turneffe's sandy flats at 0–10 m. H. thomasi (tiger tail) is larger with a banded pattern and can reach 1 m or more. Both are highly conspicuous on open sandy areas.</p>
+    <p class="card-text">Essential bioturbators and nutrient recyclers; ingest sediment and digest organic particles. Can eviscerate internal organs as a defensive distraction, later regenerating them. IUCN: Not Evaluated.</p>
+    <a class="card-link" href="https://reefguide.org/carib/donkeycucumber.html" target="_blank">🔗 Florent's Guide — Donkey Dung Sea Cucumber</a>
+    <a class="card-link" href="https://reefguide.org/carib/tigertailcucumber.html" target="_blank" style="margin-left:10px;">🔗 Tiger Tail Sea Cucumber</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/magnificentfeatherduster1.jpg" alt="Feather Duster Worm" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🪶</div><div class="ph-name">Feather Duster Worm</div><a class="ph-link" href="https://reefguide.org/carib/magnificentfeatherduster.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Feather Duster Worm</div>
+    <div class="card-latin">Sabellastarte magnifica · Family Sabellidae</div>
+    <p class="card-text">Large tube-dwelling polychaete with a spectacular fan-shaped radiole crown reaching 10 cm in diameter in colors ranging from brown-white to striped. Anchored in a tough parchment tube embedded in reef substrate at 1–25 m. Extremely common throughout Turneffe's reef, particularly in areas of moderate current. Crown retracts instantaneously to shadow — patient hovering a meter away will result in gradual re-extension.</p>
+    <p class="card-text">Suspension feeder capturing particles on mucus-coated radioles, which also serve as gills. Light-sensitive cells across the radioles trigger retraction when a shadow falls on them. IUCN: Not Evaluated.</p>
+    <a class="card-link" href="https://reefguide.org/carib/magnificentfeatherduster.html" target="_blank">🔗 Florent's Guide — Magnificent Feather Duster</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/spirobranchusgiganteus1.jpg" alt="Christmas Tree Worm" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🎄</div><div class="ph-name">Christmas Tree Worm</div><a class="ph-link" href="https://reefguide.org/carib/spirobranchusgiganteus.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Christmas Tree Worm</div>
+    <div class="card-latin">Spirobranchus giganteus · Family Serpulidae</div>
+    <p class="card-text">Serpulid tube worm living embedded in coral heads, extending two conical spiral radiole plumes — unmistakably resembling a small Christmas tree. Colors wildly variable: blue, yellow, orange, white, brown, red, or multicolor on the same coral head. Only 3–4 cm but highly conspicuous. Present on almost every Turneffe dive, typically in dense clusters on large star coral bommies at 1–20 m.</p>
+    <p class="card-text">Feeds by trapping plankton on mucus-coated radioles. Retracts instantly to shadow with a characteristic "pop" as it seals the tube with a calcified operculum. The permanent limestone tube means it cannot survive removal from the coral. IUCN: Not Evaluated.</p>
+    <a class="card-link" href="https://reefguide.org/carib/spirobranchusgiganteus.html" target="_blank">🔗 Florent's Guide — Christmas Tree Worm</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/medusaworm1.jpg" alt="Spaghetti Worm" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🍝</div><div class="ph-name">Spaghetti Worm</div><a class="ph-link" href="https://reefguide.org/carib/medusaworm.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-common">Common</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Spaghetti Worm</div>
+    <div class="card-latin">Eupolymnia crassicornis · Family Terebellidae</div>
+    <p class="card-text">A terebellid polychaete whose fine, hair-thin white tentacles extend up to 1 m from a tube hidden under rubble, spreading across the substrate in tangled strands that look exactly like scattered spaghetti noodles. The worm body itself is rarely visible — only the tentacles on the reef surface at 1–20 m. Found throughout Turneffe's rubble and coral zones; easily overlooked until you notice the fine white threads.</p>
+    <p class="card-text">Feeds by sweeping organic particles along tentacles via cilia and mucus toward the mouth. Retracts tentacles if touched. The alien appearance of the tentacles makes them a fascinating discovery for attentive divers. IUCN: Not Evaluated.</p>
+    <a class="card-link" href="https://reefguide.org/carib/medusaworm.html" target="_blank">🔗 Florent's Guide — Spaghetti Worm (Medusa Worm)</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-img-wrap">
+    <img src="https://reefguide.org/pix/thornyoyster1.jpg" alt="Thorny Oyster" onerror="this.classList.add('broken')">
+    <div class="img-placeholder"><div class="emoji">🦪</div><div class="ph-name">Thorny Oyster / Clam with Lashes</div><a class="ph-link" href="https://reefguide.org/carib/thornyoyster.html" target="_blank">View Photos →</a></div>
+    <span class="rarity-badge rarity-uncommon">Uncommon</span>
+    <div class="img-credit">© Florent's Guide / reefguide.org</div>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Atlantic Thorny Oyster ("Clam with Lashes")</div>
+    <div class="card-latin">Spondylus americanus · Family Spondylidae</div>
+    <div class="note-badge">⚠ "Clam juvenile with lashes" — most likely Spondylus</div>
+    <p class="card-text">Your "Clam juvenile with lashes" entry most likely refers to the thorny oyster (Spondylus americanus) — a bivalve attached permanently to hard substrate displaying frilled, spiny shell margins ("lashes") and a brightly colored mantle visible when the valves are slightly open. Found in crevices and on reef walls at Turneffe at 5–25 m. Colors include blue, orange, and red mantles visible when filter feeding.</p>
+    <p class="card-text">Filter feeds by drawing water across gills. Spiny shell projections help prevent predation by making the shell difficult to grip. IUCN: Not Evaluated.</p>
+    <a class="card-link" href="https://reefguide.org/carib/thornyoyster.html" target="_blank">🔗 Florent's Guide — Atlantic Thorny Oyster</a>
+  </div>
+</div>
+
+</div><!-- /invert grid -->
+
+<!-- ===== APPENDIX A ===== -->
+<div class="appendix-wrap" id="nightdive">
+  <div class="appendix-header">
+    <h2>📋 Appendix A — Common Night Dive Species</h2>
+    <p>Blackbird Caye Resort · Turneffe Atoll Marine Reserve · Belize</p>
+    <p style="margin-top:8px;font-size:.8rem;opacity:.5;">Night dives at Turneffe reveal an entirely different community as nocturnal species emerge and diurnal fish retreat to shelter. March 2026.</p>
+  </div>
+  <div class="appendix-grid">
+    <div class="appendix-item"><strong>Octopus briareus</strong>Caribbean Reef Octopus — hunting openly<small>Mating season Jan–Feb; active hunter by March</small></div>
+    <div class="appendix-item"><strong>Panulirus argus</strong>Spiny Lobster — roaming reef and rubble<small>Up to dozens per dive on healthy reefs</small></div>
+    <div class="appendix-item"><strong>Scyllarides aequinoctialis</strong>Slipper Lobster — crawling on substrate<small>Far more visible at night than during day</small></div>
+    <div class="appendix-item"><strong>Gymnothorax funebris / moringa</strong>Moray Eels — hunting in the open<small>Leave crevices entirely at night to forage</small></div>
+    <div class="appendix-item"><strong>Muraena miliaris</strong>Goldentail Moray — active forager<small>Very active nocturnal hunter</small></div>
+    <div class="appendix-item"><strong>Holocentrus adscensionis</strong>Squirrelfish — dispersed feeding on rubble<small>One of the most abundant night species</small></div>
+    <div class="appendix-item"><strong>Myripristis jacobus</strong>Blackbar Soldierfish — mid-water<small>Large red eyes; closely related to squirrelfish</small></div>
+    <div class="appendix-item"><strong>Scorpaena plumieri</strong>Spotted Scorpionfish — active ambush<small>Moves from resting sites to hunt</small></div>
+    <div class="appendix-item"><strong>Diodon holocanthus</strong>Balloonfish — foraging on urchins<small>Daytime hiders that hunt actively at night</small></div>
+    <div class="appendix-item"><strong>Equetus punctatus</strong>Spotted Drum — foraging away from ledge<small>More visible and mobile outside daytime crevice</small></div>
+    <div class="appendix-item"><strong>Sanopus splendidus</strong>Whitespotted Toadfish — emerging<small>Nocturnal; more accessible for photography at night</small></div>
+    <div class="appendix-item"><strong>Ginglymostoma cirratum</strong>Nurse Shark — actively hunting<small>Transitions from dormant to feeding after dark</small></div>
+    <div class="appendix-item"><strong>Wrasses (Thalassoma spp.)</strong>Sleeping in sand or crevices<small>Many wrasse spp. bury themselves in sand to sleep</small></div>
+    <div class="appendix-item"><strong>Scarus spp. (Parrotfish)</strong>In mucous cocoon, parked under ledge<small>Stationary; visible whitish mucous bubble</small></div>
+    <div class="appendix-item"><strong>Snapping Shrimp (Alpheus spp.)</strong>Widespread clicking<small>Source of constant crackling background noise</small></div>
+    <div class="appendix-item"><strong>Periclimenes pedersoni</strong>Pederson's Cleaner Shrimp<small>Visible glowing under dive light at anemone cleaning stations</small></div>
+    <div class="appendix-item"><strong>Mithrax sculptus</strong>Channel Clinging Crab<small>Emerges fully from reef crevices to forage</small></div>
+    <div class="appendix-item"><strong>Stenorhynchus seticornis</strong>Yellowline Arrow Crab<small>Spindly-legged; conspicuous on sponges under dive light</small></div>
+    <div class="appendix-item"><strong>Bothus ocellatus</strong>Peacock Flounder<small>Partially buried on sand patches; shifts color patterns</small></div>
+    <div class="appendix-item"><strong>Nudibranchia (various)</strong>Sea Slugs / Nudibranchs<small>Chromodoris, Hypselodoris spp. on sponges; Turneffe noted for nudibranch diversity</small></div>
+    <div class="appendix-item"><strong>Ophiothrix suensoni</strong>Brittle Stars on sponges<small>Arms spread fully on sponge surfaces at night; abundant per Turneffe Flats dive blog</small></div>
+    <div class="appendix-item"><strong>Holothuria mexicana / thomasi</strong>Sea Cucumbers — more mobile<small>Increase movement at night over reef and sand</small></div>
+  </div>
+</div>
+
+<!-- ===== APPENDIX B ===== -->
+<div class="stars-section" id="nightsky">
+  <div style="font-size:2.5rem;margin-bottom:10px;">🌟</div>
+  <h2>Appendix B — Night Sky</h2>
+  <p>Evening of <strong>March 10, 2026</strong> · Blackbird Caye, Turneffe Atoll<br>Coordinates: <strong>17.20°N, 87.82°W</strong> · Sea level · Waning Gibbous moon (~62% illuminated)</p>
+  <div class="star-summary">
+    <h3>☀️ Sky Summary — March 10, 2026 at ~9 PM CST</h3>
+    <p><strong>Moon:</strong> New moon fell ~March 11, 2025, meaning March 12 offered near-perfect dark sky conditions with no moonlight from sunset through sunrise. At Blackbird Caye, far from any light pollution, this is one of the finest stargazing environments on Earth.</p>
+    <p><strong>Milky Way:</strong> The Milky Way core (Galactic Center) was rising in the southeast by late evening, becoming spectacular by midnight — the arm clearly visible as a dense band from northeast to southwest.</p>
+    <p><strong>Visible Planets (evening/night):</strong> Venus was brilliant in the western sky after sunset. Jupiter was prominent in the southwestern sky in the early evening. Mars was visible in the eastern sky. Saturn had passed behind the sun and was not visible in March 2026.</p>
+    <p><strong>Notable Constellations:</strong> Orion dominated the western sky in the early evening — Betelgeuse and Rigel easily visible, with the Orion Nebula (M42) naked-eye in the sword during the dark pre-midnight window. Leo was rising in the east. Scorpius was beginning to rise in the southeast after midnight. <strong>The Southern Cross (Crux) was visible on the southern horizon</strong> — essentially invisible from the continental USA but accessible at Blackbird's 17°N latitude.</p>
+    <p><strong>Special note:</strong> At 17°N, both Northern and Southern Celestial hemispheres are accessible. Canopus (second-brightest star in the night sky) was well above the southern horizon. The best deep-sky viewing window was approximately 9–11 PM before the waning gibbous rose and brightened the sky.</p>
+  </div>
+  <div class="star-links">
+    <a class="star-link-btn" href="https://stellarium-web.org/#date=2026-03-10T03:00:00Z&lat=17.2&lng=-87.82&fov=180&az=180" target="_blank">🌐 Open Stellarium Web — Blackbird Caye, March 10 2026</a>
+    <a class="star-link-btn" href="https://www.timeanddate.com/astronomy/night/belize/belize-city?day=10&month=3&year=2026&n=2294&mode=nightsky" target="_blank">🌙 TimeAndDate Sky Chart — Belize, March 10 2026</a>
+    <a class="star-link-btn" href="https://earthsky.org/astronomy-essentials/visible-planets-tonight-mars-jupiter-venus-saturn-mercury/" target="_blank">🔭 EarthSky Visible Planets Guide</a>
+  </div>
+  <p style="font-size:.7rem;opacity:.4;margin-top:16px;">Stellarium link is pre-parameterized for Blackbird Caye coordinates at approximately 9 PM local time on March 12, 2025. Use Stellarium's time slider to advance through the night. The TimeAndDate link provides an interactive sky chart for the Belize coast.</p>
+</div>
+
+<!-- ===== APPENDIX C: DIVE LOCATIONS ===== -->
+<div style="background:#0d2e4a;color:var(--text-light);padding:40px 20px;margin-top:0;" id="divelocations">
+  <div style="text-align:center;margin-bottom:28px;">
+    <h2 style="font-size:1.5rem;letter-spacing:1px;margin-bottom:6px;">📋 Appendix C — Dive Locations</h2>
+    <p style="font-size:.85rem;opacity:.65;font-style:italic;">Turneffe Atoll Marine Reserve · Mooring Sites, Dive Chart &amp; Weekly Schedule</p>
+  </div>
+
+  <!-- Dive site map -->
+  <div style="text-align:center;margin:0 auto 28px;max-width:860px;">
+    <img src="https://www.belizeadventure.ca/wp-content/uploads/2022/12/Dive-Sites-of-Turneffe-and-Lighthouse-Reef-Atoll.png"
+         alt="Dive Sites of Turneffe and Lighthouse Reef Atoll"
+         style="width:100%;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,0.5);"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <div style="display:none;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:30px;color:rgba(255,255,255,0.5);font-size:.85rem;">Map image unavailable — use the link below to view the official dive chart.</div>
+    <p style="font-size:.7rem;opacity:.45;margin-top:8px;">Dive Sites of Turneffe Atoll and Lighthouse Reef · © BelizeAdventure.ca</p>
+  </div>
+
+  <!-- Mooring chart link -->
+  <div style="text-align:center;margin-bottom:36px;">
+    <a href="https://visitturneffe.org/wp-content/uploads/2022/10/Turneffe-Atoll-Marine-Reserve-Dive-Moorings-and-Channel-Markers.pdf"
+       target="_blank"
+       style="display:inline-flex;align-items:center;gap:9px;background:var(--reef-teal);color:white;text-decoration:none;padding:12px 24px;border-radius:8px;font-size:.88rem;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.3);">
+      🗺️ Official Turneffe Atoll Mooring Chart &amp; Channel Markers (PDF)
+    </a>
+    <p style="font-size:.72rem;opacity:.45;margin-top:10px;">Source: Turneffe Atoll Sustainability Association (TASA) · visitturneffe.org</p>
+  </div>
+
+  <!-- Weekly dive schedule -->
+  <div style="max-width:900px;margin:0 auto;">
+    <h3 style="text-align:center;font-size:1rem;letter-spacing:1px;text-transform:uppercase;color:var(--reef-teal);margin-bottom:6px;">Weekly Dive Schedule — Blackbird Caye Resort</h3>
+    <p style="text-align:center;font-size:.78rem;opacity:.55;margin-bottom:18px;font-style:italic;">Transcribed from resort whiteboard · March 2026 · Boats: Dolphin · Queen Angel · Hot Rod (partial)</p>
+
+    <!-- Schedule photo placeholder note -->
+    <div style="background:rgba(255,255,255,0.05);border:1px dashed rgba(255,255,255,0.2);border-radius:8px;padding:14px 18px;margin-bottom:20px;font-size:.78rem;opacity:.6;text-align:center;">
+      📷 Whiteboard photo — upload to an image host and share the URL to embed here
+    </div>
+</div>
+
+    <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:.8rem;">
+      <thead>
+        <tr style="background:rgba(255,255,255,0.1);">
+          <th style="padding:8px 12px;text-align:left;border:1px solid rgba(255,255,255,0.15);color:var(--reef-teal);width:60px;">Day</th>
+          <th style="padding:8px 12px;text-align:left;border:1px solid rgba(255,255,255,0.15);color:#f4a460;">Time</th>
+          <th style="padding:8px 12px;text-align:left;border:1px solid rgba(255,255,255,0.15);color:#f48fb1;">🐬 Dolphin</th>
+          <th style="padding:8px 12px;text-align:left;border:1px solid rgba(255,255,255,0.15);color:#80cbc4;">👼 Queen Angel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- SUN -->
+        <tr style="background:rgba(255,255,255,0.04);">
+          <td rowspan="3" style="padding:8px 12px;border:1px solid rgba(255,255,255,0.1);font-weight:700;color:var(--reef-teal);vertical-align:middle;">SUN<br><span style="font-size:.7rem;opacity:.6;font-weight:400;">Mar 8</span></td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">8:30</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Creekozeen Cut</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Amber Head</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,0.04);">
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">11:00</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Sandy Slope</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Black Pearl</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,0.04);">
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">2:30</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Coco Point</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Calabash Cut</td>
+        </tr>
+        <!-- MON -->
+        <tr>
+          <td rowspan="3" style="padding:8px 12px;border:1px solid rgba(255,255,255,0.1);font-weight:700;color:var(--reef-teal);vertical-align:middle;">MON<br><span style="font-size:.7rem;opacity:.6;font-weight:400;">Mar 9</span></td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">8:30</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Chinaman Wall</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Turtle Ridge</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">11:00</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Palapa</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Stingray Motel</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">2:30</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Stingray Motel</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Palapa</td>
+        </tr>
+        <!-- TUE -->
+        <tr style="background:rgba(255,255,255,0.04);">
+          <td rowspan="4" style="padding:8px 12px;border:1px solid rgba(255,255,255,0.1);font-weight:700;color:var(--reef-teal);vertical-align:middle;">TUE<br><span style="font-size:.7rem;opacity:.6;font-weight:400;">Mar 10</span></td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">8:30</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Calabash Cut</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Chinaman Wall</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,0.04);">
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">11:00</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Turtle Ridge</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Ushers Bank Wall</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,0.04);">
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">2:30</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Grouper City</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Stingray Motel</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,0.04);">
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">Night</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Coral Garden</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Turtle Ridge</td>
+        </tr>
+        <!-- WED -->
+        <tr>
+          <td rowspan="3" style="padding:8px 12px;border:1px solid rgba(255,255,255,0.1);font-weight:700;color:var(--reef-teal);vertical-align:middle;">WED<br><span style="font-size:.7rem;opacity:.6;font-weight:400;">Mar 11</span></td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">8:30</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Witconcrete Wreck</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Coco Point Wall</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">11:00</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Pary's Wall</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Witconcrete Wreck</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">2:30</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Harry Jones</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Harry Jones Wall</td>
+        </tr>
+        <!-- THU -->
+        <tr style="background:rgba(255,255,255,0.04);">
+          <td rowspan="3" style="padding:8px 12px;border:1px solid rgba(255,255,255,0.1);font-weight:700;color:var(--reef-teal);vertical-align:middle;">THU<br><span style="font-size:.7rem;opacity:.6;font-weight:400;">Mar 12</span></td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">8:30</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Blue Hole</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Blue Hole Dive</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,0.04);">
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">1:00</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Playground</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Playground / Half Moon</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,0.04);">
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">2:30</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Aquarium</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Aquarium Wall Long Caye</td>
+        </tr>
+        <!-- FRI -->
+        <tr>
+          <td rowspan="2" style="padding:8px 12px;border:1px solid rgba(255,255,255,0.1);font-weight:700;color:var(--reef-teal);vertical-align:middle;">FRI<br><span style="font-size:.7rem;opacity:.6;font-weight:400;">Mar 13</span></td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">8:00</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.5;font-style:italic;">—</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">Elbow</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.7;">11:00</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);opacity:.5;font-style:italic;">—</td>
+          <td style="padding:6px 12px;border:1px solid rgba(255,255,255,0.1);">JoJo's Cut</td>
+        </tr>
+        <!-- SAT -->
+        <tr style="background:rgba(255,255,255,0.04);">
+          <td style="padding:8px 12px;border:1px solid rgba(255,255,255,0.1);font-weight:700;color:var(--reef-teal);">SAT<br><span style="font-size:.7rem;opacity:.6;font-weight:400;">Mar 14</span></td>
+          <td colspan="3" style="padding:8px 12px;border:1px solid rgba(255,255,255,0.1);font-style:italic;opacity:.55;">Departure day — Colosseum · Pary's Wall · Secret Spot · Triple Anchor · The Forest · Aquarium · Coral Garden · Sandy Slope · Creekozine</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:.7rem;opacity:.4;margin-top:10px;text-align:center;">Transcribed from Blackbird Caye Resort dive schedule whiteboard · March 2026 · Schedules subject to change based on weather and conditions</p>
+
+    <div style="text-align:center;margin-top:20px;">
+      <a href="https://visitturneffe.org/discover/the-best-wreck-dive-in-belize/"
+         target="_blank"
+         style="display:inline-flex;align-items:center;gap:9px;background:var(--reef-teal);color:white;text-decoration:none;padding:12px 24px;border-radius:8px;font-size:.88rem;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,0.3);">
+        🚢 The Wit — Best Wreck Dive in Belize
+      </a>
+    </div>
+</div>
+
+<footer>
+  <p>Turneffe Atoll Marine Life Field Guide · Personal Use Only · Not for Resale or Redistribution</p>
+  <p style="margin-top:6px;">Species photos: Florent's Reef Guide — reefguide.org · © Florent Charpin (all rights reserved)</p>
+  <p style="margin-top:4px;">Species data: TASA (visitturneffe.org) · FishBase · MarineBio · Blackbird Caye Resort · Turneffe Flats Resort · Dive The World · March 2025</p>
+</footer>
+
+</body>
+</html>
